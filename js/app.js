@@ -33,6 +33,108 @@
     }
 
     // ============================================================
+    // COVERFLOW (projetos): cartão central em destaque, vizinhos menores
+    // ============================================================
+    function initCoverflow(trackId, dotsId, prevId, nextId) {
+        const track = document.getElementById(trackId);
+        const dotsWrap = document.getElementById(dotsId);
+        const prevBtn = document.getElementById(prevId);
+        const nextBtn = document.getElementById(nextId);
+        if (!track) return;
+        const items = Array.from(track.querySelectorAll('.cov-item'));
+        const n = items.length;
+        if (!n) return;
+        const GAP = 14;
+        let active = 0;
+        let suppressClick = false;
+
+        if (dotsWrap) {
+            dotsWrap.innerHTML = '';
+            items.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'c-dot' + (i === 0 ? ' active' : '');
+                b.setAttribute('aria-label', `${i + 1} / ${n}`);
+                b.addEventListener('click', () => go(i));
+                dotsWrap.appendChild(b);
+            });
+            dotsWrap.style.display = n <= 1 ? 'none' : 'flex';
+        }
+
+        function wrap(i) { return ((i % n) + n) % n; }
+
+        function layout() {
+            const tw = track.clientWidth;
+            const W = Math.min(320, Math.round(tw * (tw < 480 ? 0.86 : 0.8)));
+            const S = Math.round(W * 0.72);
+            const p1 = W / 2 + GAP + S / 2;
+            const p2 = p1 + S + GAP;
+            items.forEach((el, i) => {
+                let d = i - active;
+                if (d > n / 2) d -= n;
+                if (d < -n / 2) d += n;
+                const ad = Math.abs(d);
+                const sg = d < 0 ? -1 : 1;
+                let x = 0, w = W, sc = 1, op = 1, z = 3;
+                if (ad === 1) { x = sg * p1; w = S; sc = 0.92; op = 0.6; z = 2; }
+                else if (ad === 2) { x = sg * p2; w = S; sc = 0.84; op = 0.3; z = 1; }
+                else if (ad > 2) { x = sg * (p2 + S); w = S; sc = 0.8; op = 0; z = 0; }
+                el.style.width = w + 'px';
+                el.style.transform = `translate(calc(-50% + ${x}px), -50%) scale(${sc})`;
+                el.style.opacity = op;
+                el.style.zIndex = z;
+                el.style.pointerEvents = op === 0 ? 'none' : '';
+                el.classList.toggle('is-active', ad === 0);
+                el.setAttribute('aria-hidden', ad === 0 ? 'false' : 'true');
+            });
+            if (dotsWrap) Array.from(dotsWrap.children).forEach((b, i) => b.classList.toggle('active', i === active));
+        }
+
+        function go(i) {
+            active = wrap(i);
+            layout();
+        }
+
+        track._layout = layout;
+        if (!track.dataset.covBound) {
+            window.addEventListener('resize', () => track._layout && track._layout());
+            track.dataset.covBound = '1';
+        }
+
+        if (prevBtn) prevBtn.onclick = () => go(active - 1);
+        if (nextBtn) nextBtn.onclick = () => go(active + 1);
+
+        // Clique num cartão lateral: traz para o centro. No cartão central, o clique abre o modal.
+        track.addEventListener('click', (e) => {
+            if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
+            const el = e.target.closest('.cov-item');
+            if (!el) return;
+            const i = items.indexOf(el);
+            if (i !== active) { e.stopPropagation(); e.preventDefault(); go(i); }
+        }, true);
+
+        // Arrastar / deslizar em touch e rato
+        let sx = null;
+        track.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+        track.addEventListener('pointerup', (e) => {
+            if (sx === null) return;
+            const dx = e.clientX - sx;
+            sx = null;
+            if (Math.abs(dx) > 40) { suppressClick = true; go(active + (dx < 0 ? 1 : -1)); }
+        });
+        track.addEventListener('pointercancel', () => { sx = null; });
+
+        // Teclado: setas esquerda/direita dentro do carrossel
+        track.parentElement.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+        });
+
+        requestAnimationFrame(() => { track.classList.add('cov-ready'); layout(); });
+        layout();
+    }
+
+    // ============================================================
     // CARROSSEL
     // ============================================================
     function initCarousel(trackId, dotsId, prevId, nextId) {
@@ -241,32 +343,22 @@
         (t.projects?.list || []).forEach((p, i) => { CARD_DATA[`project-${i}`] = { type: 'project', ...p }; });
         const projectsTrack = document.getElementById('projects-track');
         const projList = t.projects?.list || [];
-        const activeFilter = state.projectFilter || 'all';
-        const filtersEl = document.getElementById('projects-filters');
-        if (filtersEl) {
-            const allLabel = state.currentLang === 'pt' ? 'Todos' : 'All';
-            const tags = ['all', ...new Set(projList.map(p => p.tag))];
-            filtersEl.innerHTML = tags.map(tg => `<button type="button" class="filter-chip" aria-pressed="${activeFilter === tg}" data-filter="${escapeHtml(tg)}">${tg === 'all' ? allLabel : escapeHtml(tg)}</button>`).join('');
-            filtersEl.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => { state.projectFilter = b.dataset.filter; render(); }));
-        }
-        const projVisible = projList.map((p, i) => ({ p, i })).filter(({ p }) => activeFilter === 'all' || p.tag === activeFilter);
-        if (projectsTrack) projectsTrack.innerHTML = projVisible.map(({ p, i }) => `
-            <div class="carousel-item rounded-lg p-4 flex flex-col justify-between card-hover" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
+        if (projectsTrack) projectsTrack.innerHTML = projList.map((p, i) => `
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
                 <div>
                     ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.title)} preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
-                    <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center mb-3">
                         <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">${icon(p.icon, 'w-4 h-4')}</div>
-                        <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">${p.tag}</span>
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">${p.title}</h3>
-                    <p class="text-xs leading-relaxed mb-2" style="color: var(--text-muted);">${p.description}</p>
+                    <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">${p.description}</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
                     <span>${p.tech}</span><span style="color: var(--accent);">${p.status}</span>
                 </div>
-            </div>
+            </article>
         `).join('');
-        initCarousel('projects-track', 'projects-dots', 'projects-prev', 'projects-next');
+        initCoverflow('projects-track', 'projects-dots', 'projects-prev', 'projects-next');
 
         // EDUCATION
         setText('education-tag', t.education?.tag);
