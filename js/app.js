@@ -243,6 +243,7 @@
         if (projectsTrack) projectsTrack.innerHTML = (t.projects?.list || []).map((p, i) => `
             <div class="carousel-item rounded-lg p-4 flex flex-col justify-between card-hover" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
                 <div>
+                    ${p.image ? `<img src="${p.image}" alt="" loading="lazy" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
                     <div class="flex justify-between items-center mb-3">
                         <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">${icon(p.icon, 'w-4 h-4')}</div>
                         <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">${p.tag}</span>
@@ -300,6 +301,10 @@
             a.addEventListener('click', navJumpHandler);
         });
 
+        ['hero-name', 'skills-title', 'projects-title', 'education-title', 'contact-title'].forEach(id => splitWords(document.getElementById(id)));
+        renderMarquee();
+        initRevealOnScroll();
+
         updateActiveNav();
         initFadeContent();
     }
@@ -311,24 +316,28 @@
     // ============================================================
     let SECTIONS = [];
     let currentIndex = 0;
-    let isAnimating = false;
+    let lenis = null;
     const scroller = document.getElementById('scroller');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopQuery = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
 
-    function jumpToSection(id) {
-        const idx = SECTIONS.indexOf(id);
-        if (idx >= 0) jumpToIndex(idx);
+    // Smooth continuous scrolling on desktop only. Mobile and reduced-motion users keep native scrolling.
+    function initSmoothScroll() {
+        if (lenis || !window.Lenis || !scroller || motionQuery.matches || !desktopQuery.matches) return;
+        const content = document.getElementById('scroller-content') || scroller.firstElementChild;
+        lenis = new window.Lenis({ wrapper: scroller, content, duration: 1.1, smoothWheel: true });
+        const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
     }
-    function jumpToIndex(idx) {
-        if (isAnimating) return;
-        idx = Math.max(0, Math.min(SECTIONS.length - 1, idx));
-        if (idx === currentIndex) return;
-        isAnimating = true;
-        currentIndex = idx;
-        const target = document.getElementById(SECTIONS[idx]);
-        if (target) scroller.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
-        updateActiveNav();
-        showMobileIndicator();
-        setTimeout(() => { isAnimating = false; }, 800);
+
+    function sectionOffset(el) {
+        return el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    }
+    function jumpToSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.2 });
+        else scroller.scrollTo({ top: sectionOffset(target), behavior: 'smooth' });
     }
     function updateActiveNav() {
         const activeId = SECTIONS[currentIndex];
@@ -351,61 +360,78 @@
         miTimeout = setTimeout(() => el.classList.remove('show'), 1500);
     }
 
-    let wheelTimeout = null, wheelAccumulated = 0;
-    scroller.addEventListener('wheel', (e) => {
-        if (document.body.classList.contains('modal-open')) return;
-        e.preventDefault();
-        if (isAnimating) return;
-        wheelAccumulated += e.deltaY;
-        if (wheelTimeout) clearTimeout(wheelTimeout);
-        wheelTimeout = setTimeout(() => { wheelAccumulated = 0; }, 150);
-        if (Math.abs(wheelAccumulated) < 40) return;
-        if (wheelAccumulated > 0) jumpToIndex(currentIndex + 1);
-        else jumpToIndex(currentIndex - 1);
-        wheelAccumulated = 0;
-    }, { passive: false });
-
-    let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
-    scroller.addEventListener('touchstart', (e) => {
-        const t = e.touches[0];
-        touchStartX = t.clientX; touchStartY = t.clientY;
-        touchStartTime = Date.now();
-    }, { passive: true });
-    scroller.addEventListener('touchend', (e) => {
-        if (document.body.classList.contains('modal-open')) return;
-        const t = e.changedTouches[0];
-        const dx = touchStartX - t.clientX;
-        const dy = touchStartY - t.clientY;
-        const dt = Date.now() - touchStartTime;
-        const vx = Math.abs(dx) / dt, vy = Math.abs(dy) / dt;
-        if (e.target.closest('.carousel-track, .mobile-nav, [data-modal-id]')) return;
-        if (Math.abs(dy) > 50 || (vy > 0.5 && Math.abs(dy) > 30)) {
-            jumpToIndex(dy > 0 ? currentIndex + 1 : currentIndex - 1);
-            showMobileIndicator();
-            return;
-        }
-        if (Math.abs(dx) > 70 && vx > 0.4) {
-            jumpToIndex(dx > 0 ? currentIndex + 1 : currentIndex - 1);
-            showMobileIndicator();
-        }
-    }, { passive: true });
-
-    document.addEventListener('keydown', (e) => {
-        if (document.body.classList.contains('modal-open')) return;
-        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') { e.preventDefault(); jumpToIndex(currentIndex + 1); }
-        else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') { e.preventDefault(); jumpToIndex(currentIndex - 1); }
-        else if (e.key === 'Home') { e.preventDefault(); jumpToIndex(0); }
-        else if (e.key === 'End') { e.preventDefault(); jumpToIndex(SECTIONS.length - 1); }
-    });
-
+    // Track the section in view from the real scroll position. No snapping, no forced jumps.
     scroller.addEventListener('scroll', () => {
-        const idx = Math.round(scroller.scrollTop / window.innerHeight);
-        if (idx !== currentIndex && idx >= 0 && idx < SECTIONS.length) {
+        const probe = scroller.scrollTop + scroller.clientHeight * 0.35;
+        let idx = 0;
+        SECTIONS.forEach((id, i) => {
+            const el = document.getElementById(id);
+            if (el && sectionOffset(el) <= probe) idx = i;
+        });
+        if (idx !== currentIndex) {
             currentIndex = idx;
             updateActiveNav();
             showMobileIndicator();
         }
     }, { passive: true });
+
+    // ============================================================
+    // TEXT REVEAL & SCROLL REVEAL
+    // ============================================================
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    // Wraps each word in a mask so it slides up when it enters the view
+    function splitWords(el) {
+        if (!el) return;
+        const words = (el.textContent || '').trim().split(/\s+/).filter(Boolean);
+        el.setAttribute('data-split', '');
+        el.innerHTML = words.map((w, i) =>
+            `<span class="split-word"><span style="--i:${i}">${escapeHtml(w)}</span></span>`
+        ).join(' ');
+    }
+    let revealObserver = null;
+    function initRevealOnScroll() {
+        if (revealObserver) revealObserver.disconnect();
+        const targets = Array.from(document.querySelectorAll('#scroller [data-split], #scroller .carousel-item, #scroller .contact-row, #scroller .social-pill'));
+        targets.forEach(el => {
+            if (el.hasAttribute('data-split')) return;
+            el.classList.add('reveal');
+            const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+            el.style.setProperty('--d', `${(siblings.indexOf(el) % 4) * 90}ms`);
+        });
+        revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach(el => revealObserver.observe(el));
+    }
+
+    // ============================================================
+    // TECH MARQUEE (logos from js/tech-logos.js)
+    // ============================================================
+    function renderMarquee() {
+        const outer = document.querySelector('#skills .carousel-outer');
+        if (!outer || !Array.isArray(window.TECH_LOGOS)) return;
+        let el = document.getElementById('tech-marquee');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'tech-marquee';
+            el.className = 'marquee';
+            el.setAttribute('role', 'region');
+            el.setAttribute('aria-label', 'Technologies');
+            outer.parentElement.insertBefore(el, outer);
+        }
+        const set = window.TECH_LOGOS.map(t => t.badge
+            ? `<span class="mq-item"><span class="mq-badge">${escapeHtml(t.name)}</span></span>`
+            : `<span class="mq-item"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:${t.hex}"><path d="${t.path}"/></svg><span>${escapeHtml(t.name)}</span></span>`
+        ).join('');
+        // Two identical sets so the loop is seamless at -50%
+        el.innerHTML = `<div class="marquee-inner"><div class="marquee-set">${set}</div><div class="marquee-set" aria-hidden="true">${set}</div></div>`;
+    }
 
     // ============================================================
     // FADE CONTENT
@@ -557,6 +583,7 @@
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
+        if (lenis) lenis.stop();
     }
 
     function closeModal() {
@@ -567,6 +594,7 @@
             overlay.classList.remove('open', 'closing');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-open');
+            if (lenis) lenis.start();
         }, 300);
     }
 
@@ -626,7 +654,7 @@
                 console.warn(`Session "${id}" not found (sessions/${id}.js) — skipped`);
                 continue;
             }
-            scrollerEl.insertAdjacentHTML('beforeend', html);
+            (document.getElementById('scroller-content') || scrollerEl).insertAdjacentHTML('beforeend', html);
             SECTIONS.push(id);
         }
     }
@@ -650,6 +678,7 @@
 
 
         requestAnimationFrame(() => updateActiveNav());
+        initSmoothScroll();
 
         const hint = document.getElementById('scroll-hint');
         if (hint && scroller) {

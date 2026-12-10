@@ -36,7 +36,6 @@ html, body {
 #scroller {
     height: 100vh; height: 100dvh;
     overflow-y: scroll; overflow-x: hidden;
-    scroll-snap-type: y mandatory; scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
 #scroller::-webkit-scrollbar { display: none; }
@@ -44,7 +43,6 @@ body.modal-open #scroller { overflow: hidden; }
 
 .snap-section {
     min-height: 100vh; min-height: 100dvh;
-    scroll-snap-align: start; scroll-snap-stop: always;
     display: flex; flex-direction: column;
     position: relative; overflow: hidden;
 }
@@ -138,7 +136,6 @@ body.modal-open #scroller { overflow: hidden; }
 
 @media (max-width: 768px) {
     .snap-section { padding-top: 64px; padding-bottom: 84px; }
-    .snap-section .fit-content { max-height: calc(100dvh - 148px); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
     #footer { display: none !important; }
 }
 
@@ -362,3 +359,39 @@ body.modal-open #scroller { overflow: hidden; }
 .cert-pager button { padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 11px; font-weight: 600; cursor: pointer; }
 .cert-pager button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 @media (max-height: 520px) { .has-cert .modal-desc, .has-cert .modal-icon { display: none; } }
+
+/* ===== Smooth scroll (desktop, Lenis) ===== */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ===== Text reveal: words slide up from a mask ===== */
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-word > span { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-split].is-visible .split-word > span { transform: none; }
+
+/* ===== Scroll reveal: fade and rise on entry ===== */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), translate 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0ms); }
+.reveal.is-visible { opacity: 1; translate: 0 0; }
+
+/* ===== Technology marquee ===== */
+.marquee { overflow: hidden; position: relative; padding: 14px 0; margin-bottom: 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-inner { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.marquee:hover .marquee-inner { animation-play-state: paused; }
+.marquee-set { display: flex; align-items: center; gap: 44px; padding-right: 44px; }
+.mq-item { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--text-muted); transition: color 0.2s ease; }
+.mq-item svg { width: 22px; height: 22px; fill: currentColor; flex: 0 0 auto; }
+.mq-item:hover { color: var(--accent); }
+.mq-badge { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 6px; border: 1.5px solid currentColor; color: var(--accent); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== Reduced motion: show everything, no movement ===== */
+@media (prefers-reduced-motion: reduce) {
+    .reveal, [data-split] .split-word > span { transition: none; opacity: 1; translate: none; transform: none; }
+    .marquee-inner { animation: none; }
+    .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Project thumbnails */
+.project-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 0.75rem; display: block; }
