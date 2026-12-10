@@ -240,10 +240,20 @@
 
         (t.projects?.list || []).forEach((p, i) => { CARD_DATA[`project-${i}`] = { type: 'project', ...p }; });
         const projectsTrack = document.getElementById('projects-track');
-        if (projectsTrack) projectsTrack.innerHTML = (t.projects?.list || []).map((p, i) => `
+        const projList = t.projects?.list || [];
+        const activeFilter = state.projectFilter || 'all';
+        const filtersEl = document.getElementById('projects-filters');
+        if (filtersEl) {
+            const allLabel = state.currentLang === 'pt' ? 'Todos' : 'All';
+            const tags = ['all', ...new Set(projList.map(p => p.tag))];
+            filtersEl.innerHTML = tags.map(tg => `<button type="button" class="filter-chip" aria-pressed="${activeFilter === tg}" data-filter="${escapeHtml(tg)}">${tg === 'all' ? allLabel : escapeHtml(tg)}</button>`).join('');
+            filtersEl.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => { state.projectFilter = b.dataset.filter; render(); }));
+        }
+        const projVisible = projList.map((p, i) => ({ p, i })).filter(({ p }) => activeFilter === 'all' || p.tag === activeFilter);
+        if (projectsTrack) projectsTrack.innerHTML = projVisible.map(({ p, i }) => `
             <div class="carousel-item rounded-lg p-4 flex flex-col justify-between card-hover" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
                 <div>
-                    ${p.image ? `<img src="${p.image}" alt="" loading="lazy" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
+                    ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.title)} preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
                     <div class="flex justify-between items-center mb-3">
                         <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">${icon(p.icon, 'w-4 h-4')}</div>
                         <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">${p.tag}</span>
@@ -375,6 +385,13 @@
         }
     }, { passive: true });
 
+    const progressBar = document.getElementById('reading-progress');
+    scroller.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const max = scroller.scrollHeight - scroller.clientHeight;
+        progressBar.style.transform = `scaleX(${max > 0 ? scroller.scrollTop / max : 0})`;
+    }, { passive: true });
+
     // ============================================================
     // TEXT REVEAL & SCROLL REVEAL
     // ============================================================
@@ -502,6 +519,7 @@
     // MODAL
     // ============================================================
     const modalOverlay = () => document.getElementById('modal-overlay');
+    let lastFocus = null;
 
     function openModal(data) {
         const overlay = modalOverlay();
@@ -516,6 +534,17 @@
 
         const descEl = document.getElementById('modal-desc');
         document.getElementById('modal-cert')?.remove();
+        document.getElementById('modal-image')?.remove();
+        if (data.image && !data.certificate) {
+            const thumb = document.createElement('img');
+            thumb.id = 'modal-image';
+            thumb.src = data.image;
+            thumb.alt = `${data.title || 'Project'} preview`;
+            thumb.width = 960; thumb.height = 540;
+            thumb.className = 'project-thumb';
+            thumb.style.border = '1px solid var(--border)';
+            descEl.before(thumb);
+        }
         const cert = data.certificate;
         if (cert) {
             const pages = cert.pages || [cert.image];
@@ -579,11 +608,14 @@
 
         if (window.lucide) lucide.createIcons();
 
+        lastFocus = document.activeElement;
         overlay.classList.remove('closing');
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
         if (lenis) lenis.stop();
+        const closeBtn = overlay.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
 
     function closeModal() {
@@ -595,6 +627,8 @@
             overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-open');
             if (lenis) lenis.start();
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            lastFocus = null;
         }, 300);
     }
 
@@ -612,7 +646,15 @@
     });
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && document.body.classList.contains('modal-open')) closeModal();
+        if (!document.body.classList.contains('modal-open')) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key !== 'Tab') return;
+        // Keep keyboard focus inside the open dialog
+        const focusable = Array.from(document.querySelectorAll('#modal-overlay .modal-panel a[href], #modal-overlay .modal-panel button:not([disabled])'));
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
     // ============================================================
@@ -648,13 +690,15 @@
         const fallback = ['hero','skills','projects','education','contact'];
         const order = ids.length ? ids : fallback;
 
+        const contentEl = document.getElementById('scroller-content') || scrollerEl;
+        contentEl.innerHTML = '';
         for (const id of order) {
             const html = window['SESSION_' + id];
             if (!html) {
                 console.warn(`Session "${id}" not found (sessions/${id}.js) — skipped`);
                 continue;
             }
-            (document.getElementById('scroller-content') || scrollerEl).insertAdjacentHTML('beforeend', html);
+            contentEl.insertAdjacentHTML('beforeend', html);
             SECTIONS.push(id);
         }
     }

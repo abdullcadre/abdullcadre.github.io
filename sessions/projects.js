@@ -22,6 +22,7 @@ window.SESSION_projects = `<!-- PROJECTS -->
                     </div>
                     <p class="text-xs sm:text-sm max-w-md" style="color: var(--text-muted);" id="projects-subtitle">Mobile apps and cross-platform solutions focused on real-world applicability.</p>
                 </div>
+                <div id="projects-filters" class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter projects"></div>
                 <div class="carousel-outer">
                     <button class="carousel-nav-btn prev" id="projects-prev" aria-label="Previous"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
                     <button class="carousel-nav-btn next" id="projects-next" aria-label="Next"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>

@@ -1,0 +1,32 @@
+# Abdul Cadre — Portfolio
+
+Static site hosted on GitHub Pages: https://abdullcadre.github.io/
+
+## Structure
+
+- `index.html` — page shell, SEO metadata and structured data (JSON-LD). Contains the prerendered content.
+- `js/data.js` — all text and project data (English and Portuguese).
+- `js/app.js` — rendering, navigation, animations and modal.
+- `sessions/*.js` — section templates (hero, skills, projects, education, contact).
+- `css/style.css` — custom styles. `css/tailwind.css` is compiled from `css/tailwind.src.css`.
+- `js/vendor/` and `fonts/` — self-hosted libraries and fonts (Lenis, Lucide, Inter, JetBrains Mono).
+- `img/projects/` — project thumbnails (WebP).
+
+## Development
+
+```
+npm install
+npm run build:css        # recompile Tailwind after changing class names
+```
+
+## Updating the prerendered content
+
+Crawlers read `index.html` without running JavaScript, so the page content is stored in it.
+After changing `js/data.js` or any file in `sessions/`:
+
+```
+python3 -m http.server 8000 &
+python3 scripts/prerender.py http://localhost:8000/index.html
+```
+
+This needs Python 3, Playwright and a local Chrome installation.
