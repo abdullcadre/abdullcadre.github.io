@@ -698,6 +698,7 @@
         };
         if (data.storeUrl) addAction(data.storeUrl, 'external-link', 'Google Play', true);
         if (data.downloadUrl) addAction(data.downloadUrl, 'download', state.currentLang === 'pt' ? 'Descarregar para Windows' : 'Download for Windows', true);
+        if (data.videoUrl) addAction(data.videoUrl, 'play', state.currentLang === 'pt' ? 'Ver vídeo' : 'Watch video', false);
         if (data.repoUrl) addAction(data.repoUrl, 'code-xml', 'GitHub', false);
         actionsEl.style.display = actionsEl.children.length ? 'flex' : 'none';
 
