@@ -158,20 +158,20 @@
             <a href="https://www.b4x.com/android/forum/forums/share-your-creations.33/?starter_id=115614" target="_blank" rel="noopener" class="social-pill reveal is-visible" title="Forum" style="--d: 270ms;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-3.5 h-3.5"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg><span>Forum</span></a>
         </div>
                 </div>
-                <div class="hidden lg:block lg:col-span-5 rounded-lg p-4 font-mono text-xs space-y-2.5" style="background: var(--bg); border: 1px solid var(--border);">
+                <div class="inspector-box hidden lg:block lg:col-span-5 rounded-lg p-4 font-mono text-xs space-y-2.5" style="background: var(--bg); border: 1px solid var(--border);">
                     <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--border);">
                         <div class="flex items-center gap-2 text-[10px]" style="color: var(--text-muted);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers w-3.5 h-3.5" style="color: var(--accent);"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
-                            <span>INSPECTOR</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-code" aria-hidden="true" class="lucide lucide-file-code w-3.5 h-3.5" style="color: var(--accent);"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>
+                            <span>inspector.py</span>
                         </div>
-                        <span class="text-[9px] px-1.5 py-0.5 rounded font-bold" style="background: rgba(34,197,94,0.15); color: #22c55e;">READY</span>
+                        <button type="button" id="inspector-run" class="py-run"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play w-3 h-3"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Run</span></button>
                     </div>
-                    <div class="space-y-1 text-[11px]">
-                        <p><span style="color: var(--accent);">location:</span> "<span id="inspector-location">Moçambique</span>";</p>
-                        <p><span style="color: var(--accent);">email:</span> "<span id="inspector-email">abdullcadre@gmail.com</span>";</p>
-                        <p><span style="color: var(--accent);">degree:</span> "<span id="inspector-degree">BSc Computer Science</span>";</p>
-                        <p><span style="color: var(--accent);">stack:</span> <span id="inspector-stack">"Laravel", "Python FastAPI", ".NET", "UI/UX", "Figma", "GitHub"</span>;</p>
+                    <div class="space-y-1 text-[11px] py-code">
+                        <p><span style="color: var(--accent);">location</span> = <span class="py-str">"<span id="inspector-location">Moçambique</span>"</span></p>
+                        <p><span style="color: var(--accent);">email</span> = <span class="py-str">"<span id="inspector-email">abdullcadre@gmail.com</span>"</span></p>
+                        <p><span style="color: var(--accent);">stack</span> = [<span class="py-str" id="inspector-stack">"Laravel", "Python FastAPI", ".NET", "UI/UX", "Figma", "GitHub"</span>]</p>
                     </div>
+                    <pre id="inspector-output" class="py-output" aria-live="polite">&gt;&gt;&gt; </pre>
                     <div class="pt-2 flex items-center justify-between text-[10px]" style="border-top: 1px solid var(--border); color: var(--text-muted);">
                         <span id="inspector-university">Licungo University</span>
                         <span class="font-bold" style="color: var(--accent);" id="inspector-year">2021</span>
@@ -343,6 +343,20 @@
                     <div class="cov-track cov-ready" id="projects-track" data-cov-bound="1">
             <article class="cov-item rounded-lg p-4 flex flex-col justify-between is-active" data-modal-id="project-0" style="background: var(--bg); border: 1px solid var(--border); width: 320px; transform: translate(calc(-50% + 0px), -50%) scale(1); opacity: 1; z-index: 3;" aria-hidden="false">
                 <div>
+                    <img src="img/projects/lotedoc.webp" alt="LoteDoc preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
+                    <div class="flex items-center mb-3">
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="files" aria-hidden="true" class="lucide lucide-files w-4 h-4"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"></path><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"></path></svg></div>
+                    </div>
+                    <h3 class="text-sm font-semibold mb-1.5">LoteDoc</h3>
+                    <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Creates certificates, letters and invitations in bulk from a template and an Excel list.</p>
+                </div>
+                <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
+                    <span>B4J · Windows</span><span style="color: var(--accent);">New</span>
+                </div>
+            </article>
+        
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-1" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 289px), -50%) scale(0.92); opacity: 0.6; z-index: 2;" aria-hidden="true">
+                <div>
                     <img src="img/projects/smart-tv-remote.webp" alt="Smart TV Remote preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
                         <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="tv" aria-hidden="true" class="lucide lucide-tv w-4 h-4"><path d="m17 2-5 5-5-5"></path><rect width="20" height="15" x="2" y="7" rx="2"></rect></svg></div>
@@ -355,7 +369,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-1" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 289px), -50%) scale(0.92); opacity: 0.6; z-index: 2;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-2" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 533px), -50%) scale(0.84); opacity: 0.3; z-index: 1;" aria-hidden="true">
                 <div>
                     <img src="img/projects/abc-moz.webp" alt="ABC Moz preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -369,7 +383,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-2" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 533px), -50%) scale(0.84); opacity: 0.3; z-index: 1;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-3" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
                 <div>
                     <img src="img/projects/laborlog-lite.webp" alt="LaborLog Lite preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -383,7 +397,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-3" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-4" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
                 <div>
                     <img src="img/projects/quotey.webp" alt="Quotey preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -397,7 +411,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-4" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-5" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% + 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
                 <div>
                     <img src="img/projects/chatapp.webp" alt="ChatApp v1.1 preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -411,7 +425,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-5" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-6" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
                 <div>
                     <img src="img/projects/employee-attendance.webp" alt="Employee Attendance preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -425,7 +439,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-6" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-7" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 763px), -50%) scale(0.8); opacity: 0; z-index: 0; pointer-events: none;" aria-hidden="true">
                 <div>
                     <img src="img/projects/financial-app.webp" alt="Financial Mobile App preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -439,7 +453,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-7" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 533px), -50%) scale(0.84); opacity: 0.3; z-index: 1;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-8" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 533px), -50%) scale(0.84); opacity: 0.3; z-index: 1;" aria-hidden="true">
                 <div>
                     <img src="img/projects/openai-integration.webp" alt="OpenAI API Integration preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -453,7 +467,7 @@
                 </div>
             </article>
         
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-8" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 289px), -50%) scale(0.92); opacity: 0.6; z-index: 2;" aria-hidden="true">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-9" style="background: var(--bg); border: 1px solid var(--border); width: 230px; transform: translate(calc(-50% - 289px), -50%) scale(0.92); opacity: 0.6; z-index: 2;" aria-hidden="true">
                 <div>
                     <img src="img/projects/bulk-sms.webp" alt="Bulk SMS Sender preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="flex items-center mb-3">
@@ -467,7 +481,7 @@
                 </div>
             </article>
         </div>
-                    <div class="carousel-dots" id="projects-dots" style="display: flex;"><button type="button" class="c-dot active" aria-label="1 / 9"></button><button type="button" class="c-dot" aria-label="2 / 9"></button><button type="button" class="c-dot" aria-label="3 / 9"></button><button type="button" class="c-dot" aria-label="4 / 9"></button><button type="button" class="c-dot" aria-label="5 / 9"></button><button type="button" class="c-dot" aria-label="6 / 9"></button><button type="button" class="c-dot" aria-label="7 / 9"></button><button type="button" class="c-dot" aria-label="8 / 9"></button><button type="button" class="c-dot" aria-label="9 / 9"></button></div>
+                    <div class="carousel-dots" id="projects-dots" style="display: flex;"><button type="button" class="c-dot active" aria-label="1 / 10"></button><button type="button" class="c-dot" aria-label="2 / 10"></button><button type="button" class="c-dot" aria-label="3 / 10"></button><button type="button" class="c-dot" aria-label="4 / 10"></button><button type="button" class="c-dot" aria-label="5 / 10"></button><button type="button" class="c-dot" aria-label="6 / 10"></button><button type="button" class="c-dot" aria-label="7 / 10"></button><button type="button" class="c-dot" aria-label="8 / 10"></button><button type="button" class="c-dot" aria-label="9 / 10"></button><button type="button" class="c-dot" aria-label="10 / 10"></button></div>
                 </div>
             </div>
         </div>
@@ -620,7 +634,7 @@
     <script src="js/data.js"></script>
     <script src="js/tech-logos.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/glow-cursor.js"></script>
+    <script src="js/glow-cursor.js"></script><div id="glow-cursor-root" aria-hidden="true"><canvas id="glow-canvas" width="1440" height="900"></canvas></div><div id="glow-cursor-root" aria-hidden="true"><canvas id="glow-canvas" width="1440" height="900"></canvas></div>
     <script src="js/python-run.js"></script>
 
 

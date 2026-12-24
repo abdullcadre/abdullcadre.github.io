@@ -689,13 +689,16 @@
 
         const actionsEl = document.getElementById('modal-actions');
         actionsEl.innerHTML = '';
-        if (data.storeUrl) {
+        const addAction = (url, iconName, label, primary) => {
             const a = document.createElement('a');
-            a.className = 'modal-btn primary';
-            a.href = data.storeUrl; a.target = '_blank'; a.rel = 'noopener';
-            a.innerHTML = `${icon('external-link','w-3.5 h-3.5')} Google Play`;
+            a.className = primary ? 'modal-btn primary' : 'modal-btn';
+            a.href = url; a.target = '_blank'; a.rel = 'noopener';
+            a.innerHTML = `${icon(iconName, 'w-3.5 h-3.5')} ${label}`;
             actionsEl.appendChild(a);
-        }
+        };
+        if (data.storeUrl) addAction(data.storeUrl, 'external-link', 'Google Play', true);
+        if (data.downloadUrl) addAction(data.downloadUrl, 'download', state.currentLang === 'pt' ? 'Descarregar para Windows' : 'Download for Windows', true);
+        if (data.repoUrl) addAction(data.repoUrl, 'code-xml', 'GitHub', false);
         actionsEl.style.display = actionsEl.children.length ? 'flex' : 'none';
 
         if (window.lucide) lucide.createIcons();
