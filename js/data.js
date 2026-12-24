@@ -48,7 +48,7 @@ window.PORTFOLIO_DATA = {
         {"icon": "code-xml", "tag": "Code", "title": "C", "description": "Programming knowledge in C."},
         {"icon": "image", "tag": "Design", "title": "Photoshop", "description": "Image editing and graphic design with Photoshop."},
         {"icon": "users", "tag": "Training", "title": "ICT Training", "description": "Training in information and communication technologies."},
-        {"icon": "git-merge", "tag": "Software", "title": "Software Engineering", "description": "Planning, developing and maintaining software systems.", "certificate": {"image": "certificates/licenciatura-informatica-unilicungo-2021-pagina-1.jpg", "pages": ["certificates/licenciatura-informatica-unilicungo-2021-pagina-1.jpg", "certificates/licenciatura-informatica-unilicungo-2021-pagina-2.jpg"], "title": "BSc in Computer Science · Systems Development Engineering", "issuer": "Licungo University", "date": "2021"}},
+        {"icon": "git-merge", "tag": "Software", "title": "Software Engineering", "description": "Planning, developing and maintaining software systems."},
         {"icon": "wrench", "tag": "Support", "title": "Maintenance", "description": "Diagnostics, repair and optimization of systems and equipment."}
       ]
     },
@@ -154,7 +154,7 @@ window.PORTFOLIO_DATA = {
         {"icon": "code-xml", "tag": "Código", "title": "C", "description": "Conhecimentos de programação em C."},
         {"icon": "image", "tag": "Design", "title": "Photoshop", "description": "Edição de imagem e design gráfico com Photoshop."},
         {"icon": "users", "tag": "Formação", "title": "Formação em TIC", "description": "Formação em tecnologias de informação e comunicação."},
-        {"icon": "git-merge", "tag": "Software", "title": "Engenharia de Software", "description": "Planeamento, desenvolvimento e manutenção de sistemas de software.", "certificate": {"image": "certificates/licenciatura-informatica-unilicungo-2021-pagina-1.jpg", "pages": ["certificates/licenciatura-informatica-unilicungo-2021-pagina-1.jpg", "certificates/licenciatura-informatica-unilicungo-2021-pagina-2.jpg"], "title": "Licenciatura em Informática · Engenharia de Desenvolvimento de Sistemas", "issuer": "Universidade Licungo", "date": "2021"}},
+        {"icon": "git-merge", "tag": "Software", "title": "Engenharia de Software", "description": "Planeamento, desenvolvimento e manutenção de sistemas de software."},
         {"icon": "wrench", "tag": "Suporte", "title": "Manutenção", "description": "Diagnóstico, reparação e optimização de sistemas e equipamentos."}
       ]
     },
