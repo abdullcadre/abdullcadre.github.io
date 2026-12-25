@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoteDoc: certificados, cartas e convites em lote</title>
-<meta name="description" content="Programa para Windows que preenche certificados, cartas e convites a partir de um modelo e de uma lista em Excel. Funciona sem internet.">
+<meta name="description" content="Programa para Windows e Android que preenche certificados, cartas e convites a partir de um modelo e de uma lista em Excel. Funciona sem internet.">
 <meta name="author" content="Abdul Cadre">
 <meta name="theme-color" content="#DE3A1F">
 <link rel="canonical" href="https://abdullcadre.github.io/lotedoc/">
@@ -12,9 +12,9 @@
 <link rel="alternate" hreflang="en" href="https://abdullcadre.github.io/lotedoc/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LoteDoc: certificados, cartas e convites em lote">
-<meta property="og:description" content="Programa para Windows que preenche certificados, cartas e convites a partir de um modelo e de uma lista em Excel. Funciona sem internet.">
+<meta property="og:description" content="Programa para Windows e Android que preenche certificados, cartas e convites a partir de um modelo e de uma lista em Excel. Funciona sem internet.">
 <meta property="og:url" content="https://abdullcadre.github.io/lotedoc/">
-<meta property="og:image" content="https://abdullcadre.github.io/lotedoc/img/og-pt.png">
+<meta property="og:image" content="https://abdullcadre.github.io/lotedoc/img/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="img/lotedoc.svg">
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,8 +31,8 @@
 <div class="hero"><div class="wrap">
 <div class="intro"><h1>Um modelo,<br>uma lista,<br>todos os documentos</h1>
 <div class="say"><p>O LoteDoc preenche certificados, cartas e convites para todos de uma vez, sem internet.</p>
-<div class="acts"><a class="btn" href="https://github.com/abdullcadre/LoteDoc/releases/latest/download/LoteDoc.exe">Descarregar para Windows</a><a href="https://youtu.be/25fdciihqlM">Ver o vídeo</a></div>
-<p class="note">Para Windows de 64 bits. Brevemente na Microsoft Store.</p></div></div>
+<div class="acts"><a class="btn" href="https://github.com/abdullcadre/LoteDoc/releases/latest/download/LoteDoc.exe">Descarregar para Windows</a><a class="btn alt" href="https://github.com/abdullcadre/LoteDoc/releases/latest/download/LoteDoc.apk">Descarregar para Android</a><a href="https://youtu.be/25fdciihqlM">Ver o vídeo</a></div>
+<p class="note">Para Windows de 64 bits e Android 8 ou mais recente. Brevemente na Microsoft Store.</p></div></div>
 <div class="demo">
 <div><p class="hint">Experimente: escolha uma pessoa ou mude um nome.</p>
 <div class="sheet"><table aria-label="Lista de participantes"><thead><tr><th></th><th scope="col">nome</th><th scope="col">curso</th></tr></thead><tbody>
@@ -53,8 +53,8 @@
 </div></div></div>
 
 <section id="como"><div class="wrap"><h2>Quatro passos, do Excel à impressora</h2>
-<ol class="steps"><li><h3>Ficheiros</h3><p>Escolha um modelo e a lista em Excel, ou largue os dois na janela.</p></li><li><h3>Dados</h3><p>Confira os nomes, corrija erros e veja quem está repetido ou com dados em falta.</p></li><li><h3>Saída</h3><p>Escolha PDF, PNG ou o formato do modelo, em ficheiros separados, num só PDF ou num ZIP.</p></li><li><h3>Documentos</h3><p>Abra cada documento, imprima todos e faça a lista de entrega para assinar.</p></li></ol>
-<div class="shots"><figure><img class="shot" src="img/step-1-files.webp" width="1144" height="696" alt="Passo 1: o modelo e a lista." loading="lazy"><figcaption>Passo 1: o modelo e a lista.</figcaption></figure>
+<ol class="steps"><li><h3>Ficheiros</h3><p>Escolha um modelo e a lista em Excel, ou, no computador, largue os dois na janela.</p></li><li><h3>Dados</h3><p>Confira os nomes, corrija erros e veja quem está repetido ou com dados em falta.</p></li><li><h3>Saída</h3><p>Escolha PDF, PNG ou o formato do modelo, em ficheiros separados, num só PDF ou num ZIP.</p></li><li><h3>Documentos</h3><p>Abra cada documento, imprima todos e faça a lista de entrega para assinar.</p></li></ol>
+<div class="shots"><figure><img class="shot" src="img/step-1-files.webp" width="1144" height="696" alt="Passo 1: o modelo e a lista." loading="lazy"><figcaption>Passo 1: o modelo e a lista. A aplicação também está em português.</figcaption></figure>
 <figure><img class="shot" src="img/step-2-participants.webp" width="1144" height="696" alt="Passo 2: as pessoas da lista, prontas para corrigir." loading="lazy"><figcaption>Passo 2: as pessoas da lista, prontas para corrigir.</figcaption></figure>
 </div></div></section>
 
@@ -71,16 +71,16 @@
 <li class="tall"><img src="img/modelo-cracha.webp" width="234" height="338" alt="" loading="lazy"><strong>Crachá</strong><span>HTML</span></li>
 </ul></div></section>
 
-<section><div class="wrap edit"><div><h2>O modelo é seu</h2><p class="lead">Clique num texto da página para o mudar. Onde escrever <code>{{nome}}</code> ou <code>{{curso}}</code>, o LoteDoc põe os dados de cada pessoa. Se o seu modelo já existe, basta acrescentar esses campos.</p></div>
+<section><div class="wrap edit"><div><h2>O modelo é seu</h2><p class="lead">No computador, clique num texto da página para o mudar; no telemóvel, os textos aparecem numa lista. Onde escrever <code>{{nome}}</code> ou <code>{{curso}}</code>, o LoteDoc põe os dados de cada pessoa. Se o seu modelo já existe, basta acrescentar esses campos.</p></div>
 <figure><img class="shot" src="img/template-editor.webp" width="1144" height="696" alt="O editor de modelos." loading="lazy"><figcaption>O editor de modelos.</figcaption></figure></div></section>
 
 <section class="more"><div class="wrap"><h2>Para o trabalho de todos os dias</h2>
-<dl><div><dt>Números de registo</dt><dd>Numeração automática, como 2026-001.</dd></div><div><dt>Nomes dos ficheiros</dt><dd>Criados a partir de qualquer campo, por exemplo nome e curso.</dd></div><div><dt>Impressão</dt><dd>Todos os documentos num só PDF, com 1, 2 ou 4 páginas por folha.</dd></div><div><dt>Histórico e rascunhos</dt><dd>Volte a abrir um lote antigo ou continue o que ficou a meio.</dd></div><div><dt>Reciclagem</dt><dd>Recupere modelos e lotes que apagou.</dd></div><div><dt>Cópia dos dados</dt><dd>Guarde tudo num ficheiro e restaure-o noutro computador.</dd></div></dl></div></section>
+<dl><div><dt>Números de registo</dt><dd>Numeração automática, como 2026-001.</dd></div><div><dt>Nomes dos ficheiros</dt><dd>Criados a partir de qualquer campo, por exemplo nome e curso.</dd></div><div><dt>Impressão</dt><dd>Todos os documentos num só PDF, com 1, 2 ou 4 páginas por folha.</dd></div><div><dt>Histórico e rascunhos</dt><dd>Volte a abrir um lote antigo ou continue o que ficou a meio.</dd></div><div><dt>Reciclagem</dt><dd>Recupere modelos e lotes que apagou.</dd></div><div><dt>Cópia dos dados</dt><dd>No Windows, guarde tudo num ficheiro e restaure-o noutro computador.</dd></div></dl></div></section>
 
-<section class="priv"><div class="wrap"><h2>As listas ficam no seu computador</h2><div><p>O LoteDoc não pede conta, não tem publicidade e não envia as listas nem os documentos a ninguém.</p><p>A secção Sobre pergunta ao GitHub se há uma versão mais recente, sem enviar dados seus.</p><p><a href="privacidade.html">Ler a política de privacidade</a></p></div></div></section>
+<section class="priv"><div class="wrap"><h2>As listas ficam consigo</h2><div><p>O LoteDoc não pede conta, não tem publicidade e não envia as listas nem os documentos a ninguém.</p><p>No Windows, a secção Sobre pergunta ao GitHub se há uma versão mais recente, sem enviar dados seus. A aplicação para Android não usa a internet.</p><p><a href="privacidade.html">Ler a política de privacidade</a></p></div></div></section>
 
 <section id="suporte" class="help"><div class="wrap"><div><h2>Suporte</h2><p class="lead">Encontrou um problema ou tem uma dúvida? Escreva e diga que versão usa; está em Sobre. Não envie listas com dados reais de pessoas.</p><a class="mail" href="mailto:abdullcadre@gmail.com?subject=LoteDoc">abdullcadre@gmail.com</a></div>
-<div><details><summary>Preciso do Microsoft Office?</summary><p>Não. O LoteDoc cria os PDF com o Microsoft Edge, que vem com o Windows. O PowerPoint e o Word só são precisos para abrir os modelos nesses programas.</p></details><details><summary>Como preparo a lista em Excel?</summary><p>A primeira linha tem os títulos das colunas, como nome e curso, e cada linha a seguir é uma pessoa. Guarde como .xlsx, sem palavra-passe.</p></details><details><summary>O meu modelo tem um gráfico. Funciona?</summary><p>O LoteDoc não desenha gráficos nem diagramas SmartArt e avisa antes de gerar. Para esses modelos, instale o LibreOffice ou o Microsoft Office e escolha Automático em Definições, PDF.</p></details><details><summary>Esqueci-me do PIN. E agora?</summary><p>Escreva o código de recuperação no lugar do PIN. O código apareceu quando definiu o PIN e é a única forma de entrar.</p></details><details><summary>Como passo tudo para outro computador?</summary><p>Em Definições, Cópia dos dados, guarde uma cópia. No outro computador, escolha Restaurar.</p></details><details><summary>Há versão para telemóvel?</summary><p>Ainda não. A aplicação para Android está planeada.</p></details></div></div></section>
+<div><details><summary>Preciso do Microsoft Office?</summary><p>Não. No Windows, o LoteDoc cria os PDF com o Microsoft Edge, que já vem instalado; no telemóvel, usa o próprio Android. O PowerPoint e o Word só são precisos para abrir os modelos nesses programas.</p></details><details><summary>Como preparo a lista em Excel?</summary><p>A primeira linha tem os títulos das colunas, como nome e curso, e cada linha a seguir é uma pessoa. Guarde como .xlsx, sem palavra-passe.</p></details><details><summary>O meu modelo tem um gráfico. Funciona?</summary><p>O LoteDoc não desenha gráficos nem diagramas SmartArt e avisa antes de gerar. Para esses modelos, no Windows, instale o LibreOffice ou o Microsoft Office e escolha Automático em Definições, PDF.</p></details><details><summary>Esqueci-me do PIN. E agora?</summary><p>Escreva o código de recuperação no lugar do PIN. O código apareceu quando definiu o PIN e é a única forma de entrar.</p></details><details><summary>Como passo tudo para outro computador?</summary><p>Em Definições, Cópia dos dados, guarde uma cópia. No outro computador, escolha Restaurar.</p></details><details><summary>Há versão para telemóvel?</summary><p>Sim, para Android 8 ou mais recente. Descarregue o <a href="https://github.com/abdullcadre/LoteDoc/releases/latest/download/LoteDoc.apk">LoteDoc.apk</a> no telemóvel e abra-o. Como ainda não está na Google Play, o Android pede autorização para instalar aplicações a partir do navegador.</p></details></div></div></section>
 </main>
 <footer><div class="wrap">
 <p>Criado por <a href="https://abdullcadre.github.io/">Abdul Cadre</a></p>
