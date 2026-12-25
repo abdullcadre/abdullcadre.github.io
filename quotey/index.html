@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotey: frases e código em imagens prontas a partilhar</title>
+<meta name="description" content="Aplicação Android que transforma frases e código em imagens. Escolha o estilo, destaque palavras e partilhe. Funciona sem internet.">
+<meta name="author" content="Abdul Cadre">
+<meta name="theme-color" content="#DE3A1F">
+<link rel="canonical" href="https://abdullcadre.github.io/quotey/">
+<link rel="alternate" hreflang="pt" href="https://abdullcadre.github.io/quotey/">
+<link rel="alternate" hreflang="en" href="https://abdullcadre.github.io/quotey/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quotey: frases e código em imagens prontas a partilhar">
+<meta property="og:description" content="Aplicação Android que transforma frases e código em imagens. Escolha o estilo, destaque palavras e partilhe. Funciona sem internet.">
+<meta property="og:url" content="https://abdullcadre.github.io/quotey/">
+<meta property="og:image" content="https://abdullcadre.github.io/quotey/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/quotey.svg">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="quotey.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="img/quotey.svg" alt="" width="34" height="34">Quotey</a>
+<nav><a href="#estilos">Estilos</a><a href="#destaques">Destaques</a><a href="#suporte">Suporte</a></nav>
+<a class="lang" href="en/" hreflang="en" lang="en">English</a>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div class="intro"><h1>Escreva a frase,<br>destaque a palavra,<br>partilhe a imagem</h1>
+<div class="say"><p>O Quotey transforma frases e código em imagens, no telemóvel e sem internet.</p><p class="note">Para Android 8 ou mais recente. Brevemente na Google Play. Enquanto isso, crie já uma imagem aqui na página.</p></div></div>
+<div class="demo" data-hi="6,7">
+<form><label class="field"><span>A sua frase</span><textarea id="frase" maxlength="220" autocomplete="off">As grandes ideias começam com uma frase simples.</textarea></label>
+<p class="hint" id="dica">Toque nas palavras que quer destacar</p><div class="words" role="group" aria-labelledby="dica"></div>
+<fieldset class="pick"><legend>Estilo</legend><label><input type="radio" name="estilo" value="0" checked><span>Publicação</span></label><label><input type="radio" name="estilo" value="1"><span>Citação</span></label><label><input type="radio" name="estilo" value="2"><span>Cartaz</span></label></fieldset>
+<fieldset class="pick colors"><legend>Fundo</legend><label title="Pôr-do-sol"><input type="radio" name="fundo" value="#2B2D5B,#E4572E,#FFC15E" aria-label="Pôr-do-sol" checked><span style="--c:linear-gradient(135deg,#2B2D5B,#E4572E,#FFC15E)"></span></label><label title="Verde"><input type="radio" name="fundo" value="#0B3C49,#16A085" aria-label="Verde"><span style="--c:linear-gradient(135deg,#0B3C49,#16A085)"></span></label><label title="Ameixa"><input type="radio" name="fundo" value="#42275A,#B5577D" aria-label="Ameixa"><span style="--c:linear-gradient(135deg,#42275A,#B5577D)"></span></label><label title="Azul"><input type="radio" name="fundo" value="#1D4ED8,#38BDF8" aria-label="Azul"><span style="--c:linear-gradient(135deg,#1D4ED8,#38BDF8)"></span></label><label title="Areia"><input type="radio" name="fundo" value="#F6D8AE,#E9A178" aria-label="Areia"><span style="--c:linear-gradient(135deg,#F6D8AE,#E9A178)"></span></label><label title="Escuro"><input type="radio" name="fundo" value="#111111,#3A3A3A" aria-label="Escuro"><span style="--c:linear-gradient(135deg,#111111,#3A3A3A)"></span></label></fieldset>
+<div class="pair"><label class="field"><span>Nome</span><input id="nome" value="Abdul Cadre" maxlength="40" autocomplete="off"></label><label class="field"><span>Utilizador</span><input id="utilizador" value="@abdullcadre" maxlength="30" autocomplete="off" autocapitalize="none"></label></div></form>
+<div class="out"><canvas width="1080" height="1080" role="img" aria-label="Imagem criada com a sua frase"></canvas>
+<button class="btn" type="button" id="descarregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span><b>Descarregar a imagem</b><small>PNG, 1080 × 1080</small></span></button><noscript><p class="note">Para usar esta demonstração, active o JavaScript no navegador.</p></noscript></div>
+</div></div></div>
+
+<section id="estilos" class="gal"><div class="wrap"><h2>Quatro estilos</h2><p class="lead">Em quatro formatos: 1:1, 4:5, 9:16 e 16:9.</p>
+<ul class="styles"><li><img src="img/post.webp" width="540" height="540" alt="" loading="lazy"><div><strong>Publicação</strong><span>Foto, nome e selo</span></div></li><li><img src="img/quote.webp" width="540" height="675" alt="" loading="lazy"><div><strong>Citação</strong><span>A frase e o autor</span></div></li><li><img src="img/code.webp" width="540" height="675" alt="" loading="lazy"><div><strong>Código</strong><span>Oito linguagens</span></div></li><li><img src="img/poster.webp" width="540" height="960" alt="" loading="lazy"><div><strong>Cartaz</strong><span>Letras grandes</span></div></li></ul></div></section>
+
+<section id="destaques"><div class="wrap"><h2>Três maneiras de destacar uma palavra</h2>
+<ol class="steps"><li><h3>Tocar</h3><p>No separador Destaque, toque nas palavras.</p></li><li><h3>Seleccionar</h3><p>No texto, seleccione as palavras e toque em Destacar.</p></li><li><h3>Escrever</h3><p>Use asteriscos, como no WhatsApp: <code>uma *frase simples*</code>.</p></li></ol><p class="lead">Depois escolha cor, marcador, sublinhado ou negrito.</p></div></section>
+
+<section class="code"><div class="wrap edit"><div><h2>Código que se lê bem</h2><p class="lead">Cole um trecho e o Quotey colore as palavras, numera as linhas e mostra o nome do ficheiro. Conhece B4X, JavaScript, Python, PHP, Java, C#, SQL e HTML.</p></div>
+<img src="img/code-wide.webp" width="1100" height="619" alt="Janela de código em JavaScript, com as palavras coloridas" loading="lazy"></div></section>
+
+<section class="more" style="padding-top:clamp(3.5rem,8vw,6.5rem)"><div class="wrap"><h2>Feito para o dia-a-dia</h2>
+<dl><div><dt>Linhas de centro</dt><dd>Ao mover o cartão, duas linhas mostram se está ao centro.</dd></div><div><dt>Fundo à sua escolha</dt><dd>12 gradientes ou uma foto sua, com zoom, desfoque e brilho.</dd></div><div><dt>As minhas publicações</dt><dd>O que guardar ou partilhar fica na aplicação, para alterar depois.</dd></div><div><dt>Anular e refazer</dt><dd>Até 40 passos.</dd></div><div><dt>Surpreenda-me</dt><dd>Um toque dá outro visual às mesmas palavras.</dd></div><div><dt>Texto de outras aplicações</dt><dd>Partilhe um texto com o Quotey e ele transforma-se em imagem.</dd></div></dl></div></section>
+
+<section class="priv"><div class="wrap"><h2>As suas fotos e frases ficam consigo</h2><div><p>O Quotey não exige conta, não tem publicidade e não envia os seus textos, fotos ou imagens a ninguém.</p><p>A demonstração desta página também trabalha só no seu navegador.</p><p><a href="privacidade.html">Ler a política de privacidade</a></p></div></div></section>
+
+<section id="suporte" class="help"><div class="wrap"><div><h2>Suporte</h2><p class="lead">Encontrou um problema ou tem uma dúvida? Escreva e diga que versão usa; está em Sobre.</p><a class="mail" href="mailto:abdullcadre@gmail.com?subject=Quotey">abdullcadre@gmail.com</a></div>
+<div><details><summary>Quando posso instalar?</summary><p>A aplicação está em preparação para a Google Play. O endereço será publicado nesta página.</p></details><details><summary>Preciso de internet?</summary><p>Não. Só as ligações em Sobre abrem o navegador ou o email.</p></details><details><summary>Onde ficam as imagens?</summary><p>Na galeria, na pasta Quotey. No Android 9 ou anterior, é o utilizador quem escolhe a pasta.</p></details><details><summary>Posso mudar a cor do selo?</summary><p>Sim. O selo é azul por defeito e tem mais oito cores, no separador Cartão. É apenas um enfeite: não confirma contas.</p></details></div></div></section>
+</main>
+<footer><div class="wrap">
+<p>Criado por <a href="https://abdullcadre.github.io/">Abdul Cadre</a></p>
+<a href="privacidade.html">Privacidade</a>
+</div></footer>
+<script src="quotey.js"></script>
+</body>
+</html>
