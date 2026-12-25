@@ -11,6 +11,7 @@ Static site hosted on GitHub Pages: https://abdullcadre.github.io/
 - `css/style.css` — custom styles. `css/tailwind.css` is compiled from `css/tailwind.src.css`.
 - `js/vendor/` and `fonts/` — self-hosted libraries and fonts (Lenis, Lucide, Inter, JetBrains Mono).
 - `img/projects/` — project thumbnails (WebP).
+- `lotedoc/` — LoteDoc product page, support and privacy policy, in Portuguese and English (`en/`). Plain HTML, separate from the portfolio: no build step.
 
 ## Development
 
