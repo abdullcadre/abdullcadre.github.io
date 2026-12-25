@@ -698,6 +698,7 @@
         };
         if (data.siteUrl) addAction(data.siteUrl, 'globe', state.currentLang === 'pt' ? 'Ver a página' : 'Open the page', true);
         if (data.storeUrl) addAction(data.storeUrl, 'external-link', 'Google Play', true);
+        if (data.apkUrl) addAction(data.apkUrl, 'smartphone', state.currentLang === 'pt' ? 'Descarregar APK' : 'Download the APK', true);
         if (data.downloadUrl) addAction(data.downloadUrl, 'download', state.currentLang === 'pt' ? 'Descarregar para Windows' : 'Download for Windows', true);
         if (data.videoUrl) addAction(data.videoUrl, 'play', state.currentLang === 'pt' ? 'Ver vídeo' : 'Watch video', false);
         if (data.repoUrl) addAction(data.repoUrl, 'code-xml', 'GitHub', false);

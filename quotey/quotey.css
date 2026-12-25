@@ -32,6 +32,8 @@ p{margin:0}
 .btn small{font-size:.95rem}
 .btn:hover{background:var(--red-dark);color:#fff}
 .btn:active{transform:translateY(1px)}
+.btn.a{background:#167A3E}
+.btn.a:hover{background:#0F5E2F}
 .btn.v{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #C9C9D3}
 .btn.v svg{color:var(--red)}
 .btn.v:hover{background:var(--ground)}
@@ -149,5 +151,7 @@ footer a{color:var(--ink)}
  .top nav{order:3;width:100%;gap:1.25rem;border-top:1px solid var(--line)}
  .top .wrap{padding-top:.75rem;row-gap:.5rem}
  .styles{gap:2rem 1rem}
+ .acts{grid-template-columns:minmax(0,1fr)}
+ .acts .btn{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
