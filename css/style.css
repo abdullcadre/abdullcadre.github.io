@@ -216,8 +216,10 @@ body.modal-open #scroller { overflow: hidden; }
 
 @media (max-width: 768px) {
     .hero-inner { text-align: center; }
-    .hero-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; justify-content: center; }
-    .hero-cta-row .cta-btn { justify-content: center; padding: 10px 8px; font-size: 11px; }
+    /* Each button is as wide as its label needs; if both do not fit, they stack. Labels never break. */
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; width: 100%; }
+    .hero-cta-row .cta-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 10px 8px; gap: 6px; font-size: 11.5px; white-space: nowrap; }
+    .hero-cta-row .cta-btn svg { flex: none; }
     #hero-socials-mobile { justify-content: center; }
 }
 
