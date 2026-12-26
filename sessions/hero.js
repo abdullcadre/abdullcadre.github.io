@@ -20,24 +20,8 @@ window.SESSION_hero = `<!-- HERO -->
                     <div class="socials-icons-mobile flex sm:hidden items-center gap-2 pt-2" id="hero-socials-mobile"></div>
                     <div class="hidden sm:flex flex-wrap items-center gap-2 pt-1" id="hero-socials"></div>
                 </div>
-                <div class="inspector-box hidden lg:block lg:col-span-5 rounded-lg p-4 font-mono text-xs space-y-2.5" style="background: var(--bg); border: 1px solid var(--border);">
-                    <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--border);">
-                        <div class="flex items-center gap-2 text-[10px]" style="color: var(--text-muted);">
-                            <i data-lucide="file-code" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
-                            <span>inspector.py</span>
-                        </div>
-                        <button type="button" id="inspector-run" class="py-run"><i data-lucide="play" class="w-3 h-3"></i><span>Run</span></button>
-                    </div>
-                    <div class="space-y-1 text-[11px] py-code">
-                        <p><span style="color: var(--accent-text);">location</span> = <span class="py-str">"<span id="inspector-location">Moçambique</span>"</span></p>
-                        <p><span style="color: var(--accent-text);">email</span> = <span class="py-str">"<span id="inspector-email">abdullcadre@gmail.com</span>"</span></p>
-                        <p><span style="color: var(--accent-text);">stack</span> = [<span class="py-str" id="inspector-stack">"Laravel", "Python FastAPI", ".NET", "UI/UX", "Figma", "GitHub"</span>]</p>
-                    </div>
-                    <pre id="inspector-output" class="py-output" aria-live="polite">&gt;&gt;&gt; </pre>
-                    <div class="pt-2 flex items-center justify-between text-[10px]" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                        <span id="inspector-university">LICUNGO UNIVERSITY</span>
-                        <span class="font-bold" style="color: var(--accent-text);" id="inspector-year">2021</span>
-                    </div>
+                <div class="hero-portrait lg:col-span-5">
+                    <img src="img/abdul-cadre.webp" width="900" height="994" alt="Illustration of Abdul Cadre behind a laptop" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </div>

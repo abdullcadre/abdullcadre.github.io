@@ -432,3 +432,13 @@ html.lenis, html.lenis body { height: auto; }
     .cov-nav:hover { transform: translateY(-50%); }
 }
 @media (prefers-reduced-motion: reduce) { .cov-track.cov-ready .cov-item { transition: none; } }
+
+/* Hero portrait: the laptop stands on the bottom edge of the panel */
+.hero-portrait { position: relative; display: flex; justify-content: center; align-self: end; margin-bottom: -2.5rem; }
+.hero-portrait::before { content: ""; position: absolute; left: 50%; bottom: 6%; width: min(84%, 440px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(222,58,31,0.42) 0%, rgba(222,58,31,0.16) 45%, rgba(222,58,31,0) 70%); }
+.hero-portrait img { position: relative; display: block; width: auto; max-width: 100%; height: min(420px, 56vh); }
+@media (max-width: 1023px) {
+    .hero-portrait { order: -1; margin-bottom: -0.5rem; }
+    .hero-portrait::before { width: min(84%, 260px); }
+    .hero-portrait img { height: min(230px, 30vh); }
+}

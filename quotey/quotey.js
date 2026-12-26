@@ -5,6 +5,7 @@
   var S = 1080, CARD = 950.4, ACCENT = '#FF7A45', MARK = '#FFD43B', SANS = 'Onest, sans-serif', SERIF = 'Georgia, "Times New Roman", serif';
   var canvas = demo.querySelector('canvas'), c = canvas.getContext('2d');
   var text = demo.querySelector('#frase'), box = demo.querySelector('.words');
+  var seal = new Image(), here = document.currentScript.src;
   var on = demo.dataset.hi.split(',').map(Number);
 
   function value(name) { return demo.querySelector('[name=' + name + ']:checked').value; }
@@ -76,11 +77,9 @@
     return w;
   }
 
+  // Selo: ícone badge-check do Lucide (ISC)
   function badge(x, y, r) {
-    c.fillStyle = '#1877F2';
-    c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-    c.strokeStyle = '#fff'; c.lineWidth = r * .24; c.beginPath();
-    c.moveTo(x - r * .45, y + r * .02); c.lineTo(x - r * .1, y + r * .38); c.lineTo(x + r * .48, y - r * .32); c.stroke();
+    if (seal.complete && seal.naturalWidth) c.drawImage(seal, x - r * 1.27, y - r * 1.27, r * 2.54, r * 2.54);
   }
 
   function round(x, y, w, h, r) {
@@ -173,5 +172,7 @@
 
   buildWords();
   draw();
+  seal.onload = draw;
+  seal.src = new URL('img/badge.svg', here).href;
   if (document.fonts) Promise.all([document.fonts.load('400 40px Onest'), document.fonts.load('700 40px Onest')]).then(draw);
 })();
