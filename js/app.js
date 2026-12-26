@@ -104,7 +104,7 @@
         if (prevBtn) prevBtn.onclick = () => go(active - 1);
         if (nextBtn) nextBtn.onclick = () => go(active + 1);
 
-        // Clique num cartão lateral: traz para o centro. No cartão central, o clique abre o modal.
+        // Clique num cartão lateral: traz para o centro. No cartão central, o clique abre a página do projecto ou o modal.
         track.addEventListener('click', (e) => {
             if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
             const el = e.target.closest('.cov-item');
@@ -343,12 +343,14 @@
         (t.projects?.list || []).forEach((p, i) => { CARD_DATA[`project-${i}`] = { type: 'project', ...p }; });
         const projectsTrack = document.getElementById('projects-track');
         const projList = t.projects?.list || [];
+        const openPage = state.currentLang === 'pt' ? 'Abrir página' : 'Open Page';
         if (projectsTrack) projectsTrack.innerHTML = projList.map((p, i) => `
             <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
                 <div>
                     ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.title)} preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
-                    <div class="flex items-center mb-3">
+                    <div class="cov-row">
                         <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">${icon(p.icon, 'w-4 h-4')}</div>
+                        ${p.siteUrl ? `<a class="card-link" href="${p.siteUrl}" target="_blank" rel="noopener" draggable="false" aria-label="${openPage}: ${escapeHtml(p.title)}">${openPage}${icon('external-link', 'w-3.5 h-3.5')}</a>` : ''}
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">${p.title}</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">${p.description}</p>
@@ -688,19 +690,6 @@
         });
         metaEl.style.display = metaRows.length ? 'grid' : 'none';
 
-        const actionsEl = document.getElementById('modal-actions');
-        actionsEl.innerHTML = '';
-        const addAction = (url, iconName, label, primary) => {
-            const a = document.createElement('a');
-            a.className = primary ? 'modal-btn primary' : 'modal-btn';
-            a.href = url; a.target = '_blank'; a.rel = 'noopener';
-            a.innerHTML = `${icon(iconName, 'w-3.5 h-3.5')} ${label}`;
-            actionsEl.appendChild(a);
-        };
-        // A project with its own page has only that link: the page has the downloads and the store
-        if (data.siteUrl) addAction(data.siteUrl, 'globe', pt ? 'Abrir página' : 'Open Page', true);
-        actionsEl.style.display = actionsEl.children.length ? 'flex' : 'none';
-
         if (window.lucide) lucide.createIcons();
 
         lastFocus = document.activeElement;
@@ -736,7 +725,9 @@
         const card = e.target.closest('[data-modal-id]');
         if (card && !e.target.closest('a, button')) {
             const data = CARD_DATA[card.getAttribute('data-modal-id')];
-            if (data) openModal(data);
+            // A project with its own page opens it at once; the others have only the dialog
+            if (data?.siteUrl) window.open(data.siteUrl, '_blank', 'noopener');
+            else if (data) openModal(data);
         }
     });
 

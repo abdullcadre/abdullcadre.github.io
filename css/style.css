@@ -306,17 +306,6 @@ body.modal-open #scroller { overflow: hidden; }
     color: var(--text-muted); margin-bottom: 3px;
 }
 .modal-meta-cell .meta-val { font-size: 12px; font-weight: 600; color: var(--text); }
-.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.modal-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 16px; border-radius: 10px;
-    font-size: 12px; font-weight: 600; text-decoration: none;
-    border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    transition: all 0.2s ease; cursor: pointer;
-}
-.modal-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-.modal-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.modal-btn.primary:hover { background: color-mix(in srgb, var(--accent) 85%, #000); transform: translateY(-1px); }
 
 @media (max-width: 768px) {
     .modal-overlay { padding: 12px; }
@@ -413,14 +402,19 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ===== Projects coverflow ===== */
 .cov-outer { position: relative; padding: 0 56px; }
-.cov-track { position: relative; height: 372px; overflow: hidden; cursor: grab; touch-action: pan-y; }
+.cov-track { position: relative; height: 396px; overflow: hidden; cursor: grab; touch-action: pan-y; }
 .cov-track:active { cursor: grabbing; }
 .cov-track.cov-ready .cov-item { transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .4s ease, width .55s cubic-bezier(.2,.7,.2,1); }
-.cov-item { position: absolute; left: 50%; top: 50%; height: 352px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; overflow: hidden; background: var(--bg); transform-origin: center center; }
+.cov-item { position: absolute; left: 50%; top: 50%; height: 376px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; overflow: hidden; background: var(--bg); transform-origin: center center; }
 .cov-item.is-active { box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); border-color: var(--accent) !important; }
 .cov-item .project-thumb { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 12px; }
+.cov-row > div { flex-shrink: 0; }
+.cov-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-link { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.card-link:hover, .cov-item.is-active:hover .card-link { background: var(--accent); color: #fff; }
+.cov-item:not(.is-active) .card-link { visibility: hidden; }
 .cov-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.cov-nav { position: absolute; top: 186px; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; color: #1d2433; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; z-index: 10; transition: transform .2s ease, background .2s ease; }
+.cov-nav { position: absolute; top: 198px; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; color: #1d2433; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; z-index: 10; transition: transform .2s ease, background .2s ease; }
 .cov-nav:hover { transform: translateY(-50%) scale(1.08); background: var(--accent); color: #fff; }
 .cov-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cov-nav.prev { left: 0; }
@@ -428,9 +422,11 @@ html.lenis, html.lenis body { height: auto; }
 .cov-outer .carousel-dots { margin-top: 1rem; }
 @media (max-width: 640px) {
     .cov-outer { padding: 0 40px; }
-    .cov-track { height: 340px; }
-    .cov-item { height: 320px; }
-    .cov-nav { top: 170px; width: 34px; height: 34px; }
+    .cov-track { height: 364px; }
+    .cov-item { height: 344px; }
+    .cov-item.is-active .cov-desc { -webkit-line-clamp: 5; }
+    .card-link { padding: 0 9px; }
+    .cov-nav { top: 182px; width: 34px; height: 34px; }
     .cov-nav:hover { transform: translateY(-50%); }
 }
 @media (prefers-reduced-motion: reduce) { .cov-track.cov-ready .cov-item { transition: none; } }
