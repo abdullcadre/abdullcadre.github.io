@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=c4b0c616">
     <script src="js/vendor/lucide.min.js?v=ba7d3dce"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=05892015">
+    <link rel="stylesheet" href="css/style.css?v=d83fd923">
 
     <script type="application/ld+json">
     {
@@ -94,7 +94,7 @@
     <div id="header-slot"><header id="header" style="background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--border);">
     <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         <a href="#hero" class="flex items-center gap-2.5" data-nav-jump="hero">
-            <span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);">
+            <span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="terminal" aria-hidden="true" class="lucide lucide-terminal w-4 h-4"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg>
             </span>
             <div class="leading-tight">
@@ -105,7 +105,7 @@
         <nav class="hidden md:flex items-center gap-1 p-1 rounded-lg" style="background: var(--surface); border: 1px solid var(--border);" id="nav-desktop"><a href="#hero" data-nav="hero" data-nav-jump="hero" class="nav-link px-3 py-1.5 rounded-md text-xs font-medium active" style="color: var(--accent);">Home</a><a href="#skills" data-nav="skills" data-nav-jump="skills" class="nav-link px-3 py-1.5 rounded-md text-xs font-medium" style="color: var(--text-muted);">Skills</a><a href="#projects" data-nav="projects" data-nav-jump="projects" class="nav-link px-3 py-1.5 rounded-md text-xs font-medium" style="color: var(--text-muted);">Projects</a><a href="#education" data-nav="education" data-nav-jump="education" class="nav-link px-3 py-1.5 rounded-md text-xs font-medium" style="color: var(--text-muted);">Education</a><a href="#contact" data-nav="contact" data-nav-jump="contact" class="nav-link px-3 py-1.5 rounded-md text-xs font-medium" style="color: var(--text-muted);">Contact</a></nav>
         <div class="flex items-center gap-2">
             <button id="lang-btn" class="px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold flex items-center gap-1.5" style="background: var(--surface); border: 1px solid var(--border); color: var(--text);">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="languages" aria-hidden="true" class="lucide lucide-languages w-3.5 h-3.5" style="color: var(--accent);"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="languages" aria-hidden="true" class="lucide lucide-languages w-3.5 h-3.5" style="color: var(--accent-text);"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>
                 <span id="lang-label">EN</span>
             </button>
             <button id="theme-btn" class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--surface); border: 1px solid var(--border); color: var(--text);">
@@ -135,7 +135,7 @@
                             <span id="btn-contact">Get in touch</span>
                         </a>
                         <button onclick="downloadCV()" class="cta-btn px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2" style="background: var(--bg); border: 1px solid var(--border); color: var(--text);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-3.5 h-3.5" style="color: var(--accent);"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-3.5 h-3.5" style="color: var(--accent-text);"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
                             <span id="btn-cv">Download CV</span>
                         </button>
                     </div>
@@ -161,20 +161,20 @@
                 <div class="inspector-box hidden lg:block lg:col-span-5 rounded-lg p-4 font-mono text-xs space-y-2.5" style="background: var(--bg); border: 1px solid var(--border);">
                     <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--border);">
                         <div class="flex items-center gap-2 text-[10px]" style="color: var(--text-muted);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-code" aria-hidden="true" class="lucide lucide-file-code w-3.5 h-3.5" style="color: var(--accent);"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-code" aria-hidden="true" class="lucide lucide-file-code w-3.5 h-3.5" style="color: var(--accent-text);"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>
                             <span>inspector.py</span>
                         </div>
                         <button type="button" id="inspector-run" class="py-run"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play w-3 h-3"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Run</span></button>
                     </div>
                     <div class="space-y-1 text-[11px] py-code">
-                        <p><span style="color: var(--accent);">location</span> = <span class="py-str">"<span id="inspector-location">Moçambique</span>"</span></p>
-                        <p><span style="color: var(--accent);">email</span> = <span class="py-str">"<span id="inspector-email">abdullcadre@gmail.com</span>"</span></p>
-                        <p><span style="color: var(--accent);">stack</span> = [<span class="py-str" id="inspector-stack">"Laravel", "Python FastAPI", ".NET", "UI/UX", "Figma", "GitHub"</span>]</p>
+                        <p><span style="color: var(--accent-text);">location</span> = <span class="py-str">"<span id="inspector-location">Moçambique</span>"</span></p>
+                        <p><span style="color: var(--accent-text);">email</span> = <span class="py-str">"<span id="inspector-email">abdullcadre@gmail.com</span>"</span></p>
+                        <p><span style="color: var(--accent-text);">stack</span> = [<span class="py-str" id="inspector-stack">"Laravel", "Python FastAPI", ".NET", "UI/UX", "Figma", "GitHub"</span>]</p>
                     </div>
                     <pre id="inspector-output" class="py-output" aria-live="polite">&gt;&gt;&gt; </pre>
                     <div class="pt-2 flex items-center justify-between text-[10px]" style="border-top: 1px solid var(--border); color: var(--text-muted);">
                         <span id="inspector-university">Licungo University</span>
-                        <span class="font-bold" style="color: var(--accent);" id="inspector-year">2021</span>
+                        <span class="font-bold" style="color: var(--accent-text);" id="inspector-year">2021</span>
                     </div>
                 </div>
             </div>
@@ -187,7 +187,7 @@
             <div class="section-noise" aria-hidden="true"></div>
             <div class="relative z-10">
                 <div class="mb-5 sm:mb-8">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent);">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent-text);">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders-horizontal" aria-hidden="true" class="lucide lucide-sliders-horizontal w-3.5 h-3.5"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg>
                         <span id="skills-tag">Technical skills</span>
                     </div>
@@ -200,7 +200,7 @@
                     <div class="carousel-track" id="skills-track">
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-0" style="background: var(--bg); border: 1px solid var(--border); --d: 0ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" aria-hidden="true" class="lucide lucide-smartphone w-4 h-4"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" aria-hidden="true" class="lucide lucide-smartphone w-4 h-4"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Mobile</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">Mobile Dev</h3>
@@ -210,7 +210,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-1" style="background: var(--bg); border: 1px solid var(--border); --d: 90ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="palette" aria-hidden="true" class="lucide lucide-palette w-4 h-4"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="palette" aria-hidden="true" class="lucide lucide-palette w-4 h-4"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">UI/UX</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">UI/UX</h3>
@@ -220,7 +220,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-2" style="background: var(--bg); border: 1px solid var(--border); --d: 180ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><span class="w-4 h-4" style="display:inline-flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"></path></svg></span></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><span class="w-4 h-4" style="display:inline-flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"></path></svg></span></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Tools</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">GitHub</h3>
@@ -230,7 +230,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-3" style="background: var(--bg); border: 1px solid var(--border); --d: 270ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="square-kanban" aria-hidden="true" class="lucide lucide-square-kanban w-4 h-4"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="square-kanban" aria-hidden="true" class="lucide lucide-square-kanban w-4 h-4"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Scrum</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">Agile Projects</h3>
@@ -240,7 +240,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-4" style="background: var(--bg); border: 1px solid var(--border); --d: 0ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-4 h-4"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-4 h-4"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Code</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">Java</h3>
@@ -250,7 +250,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-5" style="background: var(--bg); border: 1px solid var(--border); --d: 90ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-4 h-4"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-4 h-4"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Code</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">C#</h3>
@@ -260,7 +260,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-6" style="background: var(--bg); border: 1px solid var(--border); --d: 180ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-4 h-4"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-xml" aria-hidden="true" class="lucide lucide-code-xml w-4 h-4"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Code</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">C</h3>
@@ -270,7 +270,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-7" style="background: var(--bg); border: 1px solid var(--border); --d: 270ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image" aria-hidden="true" class="lucide lucide-image w-4 h-4"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image" aria-hidden="true" class="lucide lucide-image w-4 h-4"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Design</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">Photoshop</h3>
@@ -280,7 +280,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-8" style="background: var(--bg); border: 1px solid var(--border); --d: 0ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users w-4 h-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users w-4 h-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Training</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">ICT Training</h3>
@@ -290,7 +290,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-9" style="background: var(--bg); border: 1px solid var(--border); --d: 90ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="git-merge" aria-hidden="true" class="lucide lucide-git-merge w-4 h-4"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="git-merge" aria-hidden="true" class="lucide lucide-git-merge w-4 h-4"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Software</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">Software Engineering</h3>
@@ -300,7 +300,7 @@
         
             <div class="carousel-item p-4 rounded-lg card-hover reveal" data-modal-id="skill-10" style="background: var(--bg); border: 1px solid var(--border); --d: 180ms;">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wrench" aria-hidden="true" class="lucide lucide-wrench w-4 h-4"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg></div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wrench" aria-hidden="true" class="lucide lucide-wrench w-4 h-4"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg></div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">Support</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">Maintenance</h3>
@@ -321,16 +321,16 @@
             <div class="relative z-10">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-3">
                     <div>
-                        <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent);">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent-text);">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder-git-2" aria-hidden="true" class="lucide lucide-folder-git-2 w-3.5 h-3.5"><path d="M18 19a5 5 0 0 1-5-5v8"></path><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"></path><circle cx="13" cy="12" r="2"></circle><circle cx="20" cy="19" r="2"></circle></svg>
                             <span id="projects-tag">Portfolio</span>
                         </div>
                         <h2 class="text-xl sm:text-3xl font-bold tracking-tight mb-2" id="projects-title" data-split=""><span class="split-word"><span style="--i:0">Selected</span></span> <span class="split-word"><span style="--i:1">Projects</span></span></h2>
-                        <a href="https://play.google.com/store/apps/dev?id=8265678583658672495&amp;hl=pt" target="_blank" rel="noopener" id="projects-store-anchor" class="inline-flex items-center gap-1.5 text-xs font-mono mr-3" style="color: var(--accent); text-decoration: none;">
+                        <a href="https://play.google.com/store/apps/dev?id=8265678583658672495&amp;hl=pt" target="_blank" rel="noopener" id="projects-store-anchor" class="inline-flex items-center gap-1.5 text-xs font-mono mr-3" style="color: var(--accent-text); text-decoration: none;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" aria-hidden="true" class="lucide lucide-shopping-bag w-3 h-3"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
                             <span id="projects-store-link">View my Google Play developer profile</span>
                         </a>
-                        <a href="https://www.b4x.com/android/forum/forums/share-your-creations.33/?starter_id=115614" target="_blank" rel="noopener" id="projects-b4x-anchor" class="inline-flex items-center gap-1.5 text-xs font-mono" style="color: var(--accent); text-decoration: none;">
+                        <a href="https://www.b4x.com/android/forum/forums/share-your-creations.33/?starter_id=115614" target="_blank" rel="noopener" id="projects-b4x-anchor" class="inline-flex items-center gap-1.5 text-xs font-mono" style="color: var(--accent-text); text-decoration: none;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3 h-3"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
                             <span id="projects-b4x-link">View all my work</span>
                         </a>
@@ -345,14 +345,14 @@
                 <div>
                     <img src="img/projects/lotedoc.webp" alt="LoteDoc preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="files" aria-hidden="true" class="lucide lucide-files w-4 h-4"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"></path><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="files" aria-hidden="true" class="lucide lucide-files w-4 h-4"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"></path><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"></path></svg></div>
                         <a class="card-link" href="lotedoc/en/" target="_blank" rel="noopener" draggable="false" aria-label="Open Page: LoteDoc">Open Page<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">LoteDoc</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Creates certificates, letters and invitations in bulk from a template and an Excel list.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Desktop · Android</span><span style="color: var(--accent);">New</span>
+                    <span>Desktop · Android</span><span style="color: var(--accent-text);">New</span>
                 </div>
             </article>
         
@@ -360,14 +360,14 @@
                 <div>
                     <img src="img/projects/smart-tv-remote.webp" alt="Smart TV Remote preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="tv" aria-hidden="true" class="lucide lucide-tv w-4 h-4"><path d="m17 2-5 5-5-5"></path><rect width="20" height="15" x="2" y="7" rx="2"></rect></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="tv" aria-hidden="true" class="lucide lucide-tv w-4 h-4"><path d="m17 2-5 5-5-5"></path><rect width="20" height="15" x="2" y="7" rx="2"></rect></svg></div>
                         <a class="card-link" href="smarttvremote/en/" target="_blank" rel="noopener" draggable="false" aria-label="Open Page: Smart TV Remote">Open Page<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">Smart TV Remote</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Turns your phone into the remote of an Android TV: touchpad, keyboard, files, TV screen and marquee.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">New</span>
+                    <span>Android</span><span style="color: var(--accent-text);">New</span>
                 </div>
             </article>
         
@@ -375,14 +375,14 @@
                 <div>
                     <img src="img/projects/abc-moz.webp" alt="ABCMOZ preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap w-4 h-4"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap w-4 h-4"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></div>
                         <a class="card-link" href="abcmoz/en/" target="_blank" rel="noopener" draggable="false" aria-label="Open Page: ABCMOZ">Open Page<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">ABCMOZ</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Children learn by playing: letters, numbers, games and the culture of Mozambique. Offline, with no ads.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">New</span>
+                    <span>Android</span><span style="color: var(--accent-text);">New</span>
                 </div>
             </article>
         
@@ -390,14 +390,14 @@
                 <div>
                     <img src="img/projects/laborlog-lite.webp" alt="LaborLog Lite preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" class="lucide lucide-clock w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" class="lucide lucide-clock w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div>
                         
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">LaborLog Lite</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Work-hours logging and lookup for Android.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">Archived</span>
+                    <span>Android</span><span style="color: var(--accent-text);">Archived</span>
                 </div>
             </article>
         
@@ -405,14 +405,14 @@
                 <div>
                     <img src="img/projects/quotey.webp" alt="Quotey preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></div>
                         <a class="card-link" href="quotey/en/" target="_blank" rel="noopener" draggable="false" aria-label="Open Page: Quotey">Open Page<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">Quotey</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Turns sentences and code into images ready to share. Works offline.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">New</span>
+                    <span>Android</span><span style="color: var(--accent-text);">New</span>
                 </div>
             </article>
         
@@ -420,14 +420,14 @@
                 <div>
                     <img src="img/projects/chatapp.webp" alt="ChatApp v1.1 preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></div>
                         
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">ChatApp v1.1</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Real-time chat built for Android with PHP and MySQL, suited to simple conversations.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">Full-stack</span>
+                    <span>Android</span><span style="color: var(--accent-text);">Full-stack</span>
                 </div>
             </article>
         
@@ -435,14 +435,14 @@
                 <div>
                     <img src="img/projects/employee-attendance.webp" alt="Employee Attendance preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-check" aria-hidden="true" class="lucide lucide-user-check w-4 h-4"><path d="m16 11 2 2 4-4"></path><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-check" aria-hidden="true" class="lucide lucide-user-check w-4 h-4"><path d="m16 11 2 2 4-4"></path><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
                         
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">Employee Attendance</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Attendance tracking with selfie capture, timestamp and location.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Cross-platform</span><span style="color: var(--accent);">GPS tracking</span>
+                    <span>Cross-platform</span><span style="color: var(--accent-text);">GPS tracking</span>
                 </div>
             </article>
         
@@ -450,14 +450,14 @@
                 <div>
                     <img src="img/projects/financial-app.webp" alt="Financial Mobile App preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wallet" aria-hidden="true" class="lucide lucide-wallet w-4 h-4"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wallet" aria-hidden="true" class="lucide lucide-wallet w-4 h-4"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></div>
                         
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">Financial Mobile App</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Card and transaction management with local SQLite storage.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">Offline-first</span>
+                    <span>Android</span><span style="color: var(--accent-text);">Offline-first</span>
                 </div>
             </article>
         
@@ -465,14 +465,14 @@
                 <div>
                     <img src="img/projects/openai-integration.webp" alt="OpenAI API Integration preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" aria-hidden="true" class="lucide lucide-bot w-4 h-4"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" aria-hidden="true" class="lucide lucide-bot w-4 h-4"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></div>
                         
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">OpenAI API Integration</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Integration of the GPT-3 API into Android apps.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">AI integration</span>
+                    <span>Android</span><span style="color: var(--accent-text);">AI integration</span>
                 </div>
             </article>
         
@@ -480,14 +480,14 @@
                 <div>
                     <img src="img/projects/bulk-sms.webp" alt="Bulk SMS Sender preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send w-4 h-4"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send w-4 h-4"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></div>
                         
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">Bulk SMS Sender</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">Sends SMS messages to multiple recipients at once, built for Android.</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>Android</span><span style="color: var(--accent);">SMS</span>
+                    <span>Android</span><span style="color: var(--accent-text);">SMS</span>
                 </div>
             </article>
         </div>
@@ -503,7 +503,7 @@
             <div class="section-noise" aria-hidden="true"></div>
             <div class="relative z-10">
                 <div class="mb-4 sm:mb-5">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent);">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent-text);">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap w-3.5 h-3.5"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
                         <span id="education-tag">Academic background</span>
                     </div>
@@ -558,7 +558,7 @@
             <div class="section-noise" aria-hidden="true"></div>
             <div class="relative z-10">
                 <div class="mb-5">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent);">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent-text);">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="contact" aria-hidden="true" class="lucide lucide-contact w-3.5 h-3.5"><path d="M16 2v2"></path><path d="M7 21v-2a2 2 0 012-2h6a2 2 0 012 2v2"></path><path d="M8 2v2"></path><circle cx="12" cy="10" r="3"></circle><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
                         <span id="contact-tag">Contact</span>
                     </div>
@@ -630,20 +630,20 @@
     </div>
 
     <!-- Includes (JS templates — works on file:// and HTTP) -->
-    <script src="include/header.js?v=8c82ac47"></script>
+    <script src="include/header.js?v=c20148c9"></script>
     <script src="include/footer.js?v=3c10b761"></script>
 
     <!-- Sessions (JS templates) -->
-    <script src="sessions/hero.js?v=142d7599"></script>
-    <script src="sessions/skills.js?v=53b86338"></script>
-    <script src="sessions/projects.js?v=d0c81fde"></script>
-    <script src="sessions/education.js?v=14b741d9"></script>
-    <script src="sessions/contact.js?v=543fb4d4"></script>
+    <script src="sessions/hero.js?v=3bfb859c"></script>
+    <script src="sessions/skills.js?v=f20d4732"></script>
+    <script src="sessions/projects.js?v=4f5a0662"></script>
+    <script src="sessions/education.js?v=f950ac5d"></script>
+    <script src="sessions/contact.js?v=9f8cc8a0"></script>
 
     <script src="js/data.js?v=c41d5747"></script>
     <script src="js/tech-logos.js?v=cad0b8c5"></script>
-    <script src="js/app.js?v=923725a7"></script>
-    <script src="js/glow-cursor.js?v=dcdb4baf"></script>
+    <script src="js/app.js?v=98abef8f"></script>
+    <script src="js/glow-cursor.js?v=17eb49fb"></script>
     <script src="js/python-run.js?v=c6af9037"></script>
 
 

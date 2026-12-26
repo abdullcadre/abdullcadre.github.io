@@ -5,7 +5,7 @@ window.SESSION_skills = `<!-- SKILLS -->
             <div class="section-noise" aria-hidden="true"></div>
             <div class="relative z-10">
                 <div class="mb-5 sm:mb-8">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent);">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent-text);">
                         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                         <span id="skills-tag">Technical skills</span>
                     </div>

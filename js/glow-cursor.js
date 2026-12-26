@@ -54,8 +54,8 @@
             p.x += (p.vx + Math.sin(p.phase + p.age * 3) * 14) * dt;
             p.y += (p.vy + Math.cos(p.phase + p.age * 2) * 8) * dt;
 
-            /* warm (amber) -> violet -> cool blue */
-            const hue = (400 - 190 * Math.min(t * 1.4, 1)) % 360;
+            /* amber -> the red of the brand */
+            const hue = 42 - 34 * Math.min(t * 1.4, 1);
             const lightness = light ? 55 : 72 - 20 * t;
             const alpha = (1 - t) * (1 - t) * (light ? 0.30 : 0.55);
             const radius = p.size * (0.6 + t);

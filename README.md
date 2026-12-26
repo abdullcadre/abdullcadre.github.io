@@ -9,6 +9,7 @@ Static site hosted on GitHub Pages: https://abdullcadre.github.io/
 - `js/app.js` — rendering, navigation, animations and modal.
 - `sessions/*.js` — section templates (hero, skills, projects, education, contact).
 - `css/style.css` — custom styles. `css/tailwind.css` is compiled from `css/tailwind.src.css`.
+- `js/page-theme.js` — light and dark theme of the app pages. It shares the choice made in the portfolio.
 - `js/vendor/` and `fonts/` — self-hosted libraries and fonts (Lenis, Lucide, Inter, JetBrains Mono).
 - `img/projects/` — project thumbnails (WebP).
 - `lotedoc/` — LoteDoc product page, support and privacy policy, in Portuguese and English (`en/`). Plain HTML, separate from the portfolio: no build step.
@@ -22,6 +23,16 @@ Static site hosted on GitHub Pages: https://abdullcadre.github.io/
 npm install
 npm run build:css        # recompile Tailwind after changing class names
 ```
+
+## Versions of the CSS and JS files
+
+The pages load `style.css?v=...`, so browsers do not keep old copies. After changing any CSS or JS:
+
+```
+python3 scripts/stamp.py
+```
+
+The prerender script already does this for `index.html`.
 
 ## Updating the prerendered content
 

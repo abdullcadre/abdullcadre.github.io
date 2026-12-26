@@ -7,19 +7,12 @@ Usage (needs Python 3, Playwright and a local Chrome):
 
 Re-run after changing js/data.js or the session templates.
 """
-import asyncio, hashlib, re, sys
+import asyncio, re, sys
 from playwright.async_api import async_playwright
+from stamp import stamp
 
 TARGET = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000/index.html"
 OUT = "index.html"
-
-def stamp(html: str) -> str:
-    # css/style.css?v=1a2b3c4d: the address changes with the content, so browsers never keep an old copy
-    def version(m):
-        with open(m.group(2), "rb") as f:
-            digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
-        return f'{m.group(1)}{m.group(2)}?v={digest}"'
-    return re.sub(r'((?:src|href)=")((?:css|js|sessions|include)/[^"?]+)(?:\?v=[^"]*)?"', version, html)
 
 def clean(html: str) -> str:
     # Remove transient state so the static file starts from a neutral state

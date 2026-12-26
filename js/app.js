@@ -319,7 +319,7 @@
         if (skillsTrack) skillsTrack.innerHTML = (t.skills?.list || []).map((s, i) => `
             <div class="carousel-item p-4 rounded-lg card-hover" data-modal-id="skill-${i}" style="background: var(--bg); border: 1px solid var(--border);">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">${icon(s.icon, 'w-4 h-4')}</div>
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">${icon(s.icon, 'w-4 h-4')}</div>
                     <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">${s.tag}</span>
                 </div>
                 <h3 class="text-sm font-semibold mb-1.5">${s.title}</h3>
@@ -349,14 +349,14 @@
                 <div>
                     ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.title)} preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
                     <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">${icon(p.icon, 'w-4 h-4')}</div>
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">${icon(p.icon, 'w-4 h-4')}</div>
                         ${p.siteUrl ? `<a class="card-link" href="${p.siteUrl}" target="_blank" rel="noopener" draggable="false" aria-label="${openPage}: ${escapeHtml(p.title)}">${openPage}${icon('external-link', 'w-3.5 h-3.5')}</a>` : ''}
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">${p.title}</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">${p.description}</p>
                 </div>
                 <div class="pt-3 flex items-center justify-between text-[10px] font-mono" style="border-top: 1px solid var(--border); color: var(--text-muted);">
-                    <span>${p.tech}</span><span style="color: var(--accent);">${p.status}</span>
+                    <span>${p.tech}</span><span style="color: var(--accent-text);">${p.status}</span>
                 </div>
             </article>
         `).join('');

@@ -5,7 +5,7 @@ window.SESSION_contact = `<!-- CONTACT -->
             <div class="section-noise" aria-hidden="true"></div>
             <div class="relative z-10">
                 <div class="mb-5">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent);">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono mb-2" style="color: var(--accent-text);">
                         <i data-lucide="contact" class="w-3.5 h-3.5"></i>
                         <span id="contact-tag">Contacts</span>
                     </div>
