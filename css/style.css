@@ -444,3 +444,61 @@ html.lenis, html.lenis body { height: auto; }
     .hero-portrait::before { width: min(84%, 260px); }
     .hero-portrait img { height: min(230px, 30vh); }
 }
+
+/* ===== One section, one screen =====
+   The header (56px), the footer (44px) and the mobile menu are fixed, so each section leaves room for them.
+   Shorter screens get tighter spacing first, and smaller project cards after that.
+   A section only grows past the screen when nothing else fits (a phone lying down, for example). */
+@media (min-width: 769px) {
+    .snap-section { padding-top: 66px; padding-bottom: 54px; }
+}
+@media (min-width: 769px) and (max-height: 790px) {
+    .snap-section .panel { padding: 22px 32px; }
+    .snap-section .panel h2 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 4px; }
+    #projects .panel > .relative > :first-child, #skills .panel > .relative > :first-child { margin-bottom: 16px; }
+    #projects .cov-track { height: 372px; }
+    #projects .cov-item { height: 356px; }
+    #projects .cov-nav { top: 186px; }
+    #projects .carousel-dots { margin-top: 10px; }
+    .marquee { padding: 10px 0; margin-bottom: 1rem; }
+    .hero-portrait { margin-bottom: -22px; }
+    .hero-portrait img { height: min(420px, calc(100dvh - 190px)); }
+}
+@media (min-width: 769px) and (max-height: 690px) {
+    .snap-section .panel { padding: 14px 28px; }
+    #projects .panel > .relative > :first-child, #skills .panel > .relative > :first-child { margin-bottom: 10px; }
+    #projects .cov-track { height: 330px; }
+    #projects .cov-item { height: 324px; padding: 12px; }
+    #projects .cov-item .project-thumb { aspect-ratio: 2 / 1; margin-bottom: 8px; }
+    #projects .cov-row { margin-bottom: 8px; }
+    #projects .cov-item.is-active .cov-desc, #projects .cov-desc { -webkit-line-clamp: 2; }
+    #projects .cov-nav { top: 165px; }
+    .hero-portrait { margin-bottom: -14px; }
+}
+@media (max-width: 768px) and (max-height: 800px) {
+    .snap-section { padding-top: 62px; padding-bottom: 80px; }
+    .snap-section .panel { padding: 16px; }
+    #projects-subtitle { display: none; }
+    #projects .panel > .relative > :first-child { margin-bottom: 12px; }
+    #projects .carousel-dots { margin-top: 10px; }
+}
+@media (max-width: 768px) and (max-height: 720px) {
+    #projects .cov-track { height: 324px; }
+    #projects .cov-item { height: 316px; padding: 12px; }
+    #projects .cov-item.is-active .cov-desc { -webkit-line-clamp: 4; }
+    #projects .cov-item .project-thumb, #projects .cov-row { margin-bottom: 8px; }
+    #projects .cov-nav { top: 162px; }
+    #projects-b4x-anchor { display: none; }
+}
+@media (max-width: 768px) and (max-height: 630px) {
+    #skills-subtitle, #education-subtitle, #projects-store-anchor { display: none; }
+    .marquee { padding: 8px 0; margin-bottom: 10px; }
+    .hero-portrait img { height: 116px; }
+    #projects .cov-item .project-thumb { aspect-ratio: 2 / 1; }
+    .snap-section .panel { padding: 12px 16px; }
+    #projects .cov-track { height: 290px; }
+    #projects .cov-item { height: 284px; }
+    #projects .cov-desc { -webkit-line-clamp: 2; }
+    #projects .cov-item.is-active .cov-desc { -webkit-line-clamp: 3; }
+    #projects .cov-nav { top: 145px; }
+}
