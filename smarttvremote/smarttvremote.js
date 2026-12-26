@@ -23,7 +23,7 @@
     $('[data-k=power]').classList.toggle('on', state.on);
     $('[data-k=mute]').classList.toggle('on', state.muted);
     $('[data-k=mute]').setAttribute('aria-pressed', state.muted);
-    $('.level').textContent = 'VOL\n' + (state.muted ? 0 : state.volume);
+    $('.level').textContent = state.muted ? 0 : state.volume;
   }
 
   function showVolume() {
@@ -46,7 +46,7 @@
     play() { state.playing = !state.playing; },
     chup() { state.tile = (state.tile + 1) % tiles.length; state.open = true; },
     chdown() { state.tile = (state.tile + tiles.length - 1) % tiles.length; state.open = true; },
-    up() {}, down() {}
+    rew() {}, ff() {}, up() {}, down() {}
   };
 
   function press(key) {
