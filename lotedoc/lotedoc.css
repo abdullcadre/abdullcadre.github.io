@@ -1,7 +1,7 @@
 /* LoteDoc: página do produto. Cores de Theme.bas. */
 @font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--page:#fff;--card:#fff;--edge:#C9C9D3;--field:#D9B7AF;--red-over:#B92C14;--code:#8E2210;--deep:#26262B;--yes:#DFF5E7;--red:#DE3A1F;--red-dark:#B92C14;--red-text:#CF3318;--soft:#FFE9E4;--ground:#F5F5FA;--ink:#26262B;--muted:#5C5C66;--line:#DEDEE7;--green:#1FA855;--wrap:1160px}
-:root[data-theme=dark]{--red-text:#FF7A5C;--red-over:#FF9C85;--soft:#241614;--ground:#11161D;--ink:#F3F4F6;--muted:#A9B1BC;--line:#2A313B;--page:#0B0F14;--card:#161B22;--edge:#3A424D;--field:#54403B;--code:#FFB4A4;--deep:#161B22;--yes:#173A27;color-scheme:dark}
+:root{color-scheme:light;--btn:#111114;--btn-ink:#fff;--btn-over:#34343B;--page:#fff;--card:#fff;--edge:#C9C9D3;--field:#D9B7AF;--red-over:#B92C14;--code:#8E2210;--deep:#26262B;--yes:#DFF5E7;--red:#DE3A1F;--red-dark:#B92C14;--red-text:#CF3318;--soft:#FFE9E4;--ground:#F5F5FA;--ink:#26262B;--muted:#5C5C66;--line:#DEDEE7;--green:#1FA855;--wrap:1160px}
+:root[data-theme=dark]{--btn:#F3F4F6;--btn-ink:#111114;--btn-over:#D5D9DF;--red-text:#FF7A5C;--red-over:#FF9C85;--soft:#241614;--ground:#11161D;--ink:#F3F4F6;--muted:#A9B1BC;--line:#2A313B;--page:#0B0F14;--card:#161B22;--edge:#3A424D;--field:#54403B;--code:#FFB4A4;--deep:#161B22;--yes:#173A27;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.6 Onest,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page)}
@@ -30,26 +30,25 @@ p{margin:0}
 :root[data-theme=dark] .theme .sun{display:block}
 .top nav a:hover,.top .lang:hover{color:var(--red-text);text-decoration:underline}
 
-/* Botões: ícones Lucide (ISC) */
-.btn{display:flex;align-items:center;justify-content:center;gap:.9rem;min-height:4.25rem;background:var(--red);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:12px}
-.btn svg{flex:none;width:2.1rem;height:2.1rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.btn span{display:grid;line-height:1.3;text-align:left}
-.btn b{font-size:1.15rem;font-weight:700}
-.btn small{font-size:.95rem}
-.btn:hover{background:var(--red-dark);color:#fff}
+/* Botões: lojas a cheio, ficheiros directos em contorno. Logótipos Font Awesome Free (CC BY 4.0) */
+.btn{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:center;gap:1rem;min-height:4.5rem;padding:.7rem 1.1rem;border-radius:14px;background:var(--btn);color:var(--btn-ink);text-decoration:none}
+.btn svg{width:2rem;height:2rem;fill:currentColor}
+.btn span{display:grid;gap:.1rem}
+.btn small{font-size:.84rem;line-height:1.3}
+.btn b{font-size:1.2rem;font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.btn:hover{background:var(--btn-over);color:var(--btn-ink)}
 .btn:active{transform:translateY(1px)}
-.btn.a{background:#167A3E}
-.btn.a:hover{background:#0F5E2F}
-.btn.v{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
-.btn.v svg{color:var(--red)}
-.btn.v:hover{background:var(--ground)}
+.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--ground);color:var(--ink)}
+.video{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;margin-top:.75rem;font-weight:600}
+.video svg{flex:none;width:1.6rem;height:1.6rem;fill:var(--red-text)}
 
 .hero{padding:clamp(2rem,5vw,4rem) 0 0;background:linear-gradient(var(--page) 0 62%,var(--soft) 62%)}
 .intro{display:grid;grid-template-columns:1.75fr 1fr;gap:1.75rem 3rem;align-items:end}
 .intro .say>p:first-child{color:var(--muted);font-size:1.15rem;max-width:34ch}
 .get{grid-column:1/-1}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,17rem));gap:1rem}
-.note{font-size:.95rem;color:var(--muted);margin-top:.75rem}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.note{font-size:.95rem;color:var(--muted);margin-top:.25rem}
 
 /* Demonstração: a lista à esquerda, o documento à direita */
 .demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding:clamp(2.5rem,5vw,4rem) 0 clamp(3rem,6vw,5rem)}
@@ -160,8 +159,7 @@ footer a{color:var(--ink)}
  .sheet th+th,.sheet input[type=text]{padding-inline:.5rem}
  .tpl li.mid{grid-column:span 12}
  .tpl li.tall{grid-column:span 6}
- .btn{padding-inline:1rem;gap:.75rem}
- .btn b{font-size:1.05rem}
+ .acts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:38rem}
 }
 @media (max-width:860px){
  .intro,.demo,.edit,.help .wrap,.priv .wrap{grid-template-columns:minmax(0,1fr)}
@@ -172,22 +170,18 @@ footer a{color:var(--ink)}
 }
 @media (max-width:760px){
  .phones{grid-template-columns:1fr 1fr;gap:1.5rem 1.25rem;max-width:30rem;margin-inline:auto}
- .acts{grid-template-columns:1fr 1fr}
- .btn.v{grid-column:1/-1;min-height:3.5rem}
 }
 @media (max-width:560px){
- .acts{grid-template-columns:minmax(0,1fr)}
+ .acts{grid-template-columns:minmax(0,1fr);gap:.75rem}
  .tpl li,.tpl li.mid,.tpl li.tall{grid-column:span 12}
  .tpl li:nth-child(5){grid-column:span 24}
  .tpl ul{gap:2rem 0;margin-top:2rem}
  .sheet th:first-child,.sheet td:first-child{width:2.1rem}
  .sheet th:nth-child(2){width:53%}
  .sheet th+th{padding-inline:.4rem}
- .btn{justify-content:flex-start}
  .top nav{order:3;width:100%;gap:1.25rem;border-top:1px solid var(--line)}
  .steps{grid-template-columns:1fr}
  .top .wrap{padding-top:.75rem;gap:.5rem 1rem}
- .note{margin-top:.5rem}
  .sheet input[type=text]{padding-inline:.4rem}
 }
 @media (max-width:310px){.sheet input[type=text]{font-size:.78rem}}
