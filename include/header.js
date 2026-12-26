@@ -1,9 +1,7 @@
 window.INCLUDE_HEADER = `<header id="header" style="background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--border);">
     <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         <a href="#hero" class="flex items-center gap-2.5" data-nav-jump="hero">
-            <span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);">
-                <i data-lucide="terminal" class="w-4 h-4"></i>
-            </span>
+            <img src="favicon.svg" alt="" width="28" height="28" class="w-7 h-7">
             <div class="leading-tight">
                 <span class="text-sm font-semibold tracking-tight block" id="brand-name">Abdul Cadre</span>
                 <span class="text-[10px] font-mono block" style="color: var(--text-muted);" id="brand-location">Mozambique</span>

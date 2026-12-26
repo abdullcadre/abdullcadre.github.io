@@ -1,4 +1,4 @@
-"""Adds the version of each CSS and JS file to its address: style.css?v=1a2b3c4d.
+"""Adds the version of each CSS and JS file, and of the tab icons, to its address: style.css?v=1a2b3c4d.
 The version changes with the content, so browsers never keep an old copy.
 
 Usage, in the root of the site, after changing any CSS or JS:
@@ -14,7 +14,8 @@ def stamp(html: str, folder: str = "") -> str:
         with open(path, "rb") as f:
             digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
         return f'{m.group(1)}{m.group(2)}?v={digest}"'
-    return re.sub(r'((?:src|href)=")((?!https?:)[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?"', version, html)
+    # CSS, JS and the icons of the browser tab, which browsers keep for days
+    return re.sub(r'((?:src|href)=")((?!https?:)[^"?#]+\.(?:css|js)|(?:favicon|icon-192|apple-touch-icon)\.(?:ico|svg|png))(?:\?v=[^"]*)?"', version, html)
 
 if __name__ == "__main__":
     pages = ["index.html"] + [p for app in ("lotedoc", "quotey", "smarttvremote", "abcmoz") for p in glob.glob(f"{app}/**/*.html", recursive=True)]
