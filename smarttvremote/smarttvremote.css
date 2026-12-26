@@ -104,7 +104,6 @@ footer a{color:var(--ink)}
 .doc .date{color:var(--muted);margin:.75rem 0 1.5rem}
 
 /* Demonstração: o comando à esquerda, a TV à direita */
-.acts{grid-template-columns:repeat(2,minmax(0,18rem))}
 .demo{grid-template-columns:minmax(0,19rem) minmax(0,1fr)}
 .rc{--bg:#16191D;--sf:#282D33;--bd:#3B4249;--tx:#F5F6F7;--mt:#B1B8C0;--ac:#FF7A45;--as:#42322C;container-type:inline-size;background:var(--bg);border:.5rem solid #0B0D0F;border-radius:2.2rem;overflow:hidden;color:var(--tx);box-shadow:0 14px 40px rgba(80,20,0,.28);user-select:none;-webkit-user-select:none}
 .rc.light{--bg:#F5F5FA;--sf:#fff;--bd:#E3E3EC;--tx:#26262B;--mt:#5F5F6B;--ac:#CF3318;--as:#FFE9E4;border-color:#26262B}
