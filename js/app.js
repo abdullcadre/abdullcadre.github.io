@@ -673,11 +673,12 @@
         const metaEl = document.getElementById('modal-meta');
         metaEl.innerHTML = '';
         const metaRows = [];
-        if (data.tech) metaRows.push(['Tech', data.tech]);
-        if (data.status) metaRows.push(['Status', data.status]);
-        if (data.year) metaRows.push(['Year', data.year]);
-        if (data.level) metaRows.push(['Level', data.level]);
-        if (data.tag && data.tag !== (data.level || data.tech)) metaRows.push(['Category', data.tag]);
+        const pt = state.currentLang === 'pt';
+        if (data.tech) metaRows.push([pt ? 'Plataforma' : 'Platform', data.tech]);
+        if (data.status) metaRows.push([pt ? 'Estado' : 'Status', data.status]);
+        if (data.year) metaRows.push([pt ? 'Ano' : 'Year', data.year]);
+        if (data.level) metaRows.push([pt ? 'Nível' : 'Level', data.level]);
+        if (data.tag && data.tag !== (data.level || data.tech)) metaRows.push([pt ? 'Categoria' : 'Category', data.tag]);
         metaRows.forEach(([lbl, val]) => {
             const cell = document.createElement('div');
             cell.className = 'modal-meta-cell';
@@ -696,12 +697,8 @@
             a.innerHTML = `${icon(iconName, 'w-3.5 h-3.5')} ${label}`;
             actionsEl.appendChild(a);
         };
-        if (data.siteUrl) addAction(data.siteUrl, 'globe', state.currentLang === 'pt' ? 'Ver a página' : 'Open the page', true);
-        if (data.storeUrl) addAction(data.storeUrl, 'external-link', 'Google Play', true);
-        if (data.apkUrl) addAction(data.apkUrl, 'smartphone', state.currentLang === 'pt' ? 'Descarregar APK' : 'Download the APK', true);
-        if (data.downloadUrl) addAction(data.downloadUrl, 'download', state.currentLang === 'pt' ? 'Descarregar para Windows' : 'Download for Windows', true);
-        if (data.videoUrl) addAction(data.videoUrl, 'play', state.currentLang === 'pt' ? 'Ver vídeo' : 'Watch video', false);
-        if (data.repoUrl) addAction(data.repoUrl, 'code-xml', 'GitHub', false);
+        // A project with its own page has only that link: the page has the downloads and the store
+        if (data.siteUrl) addAction(data.siteUrl, 'globe', pt ? 'Abrir página' : 'Open Page', true);
         actionsEl.style.display = actionsEl.children.length ? 'flex' : 'none';
 
         if (window.lucide) lucide.createIcons();

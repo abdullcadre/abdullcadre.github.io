@@ -20,6 +20,8 @@ def clean(html: str) -> str:
     html = re.sub(r'(<div id="modal-overlay"[^>]*class=")([^"]*)(")', lambda m: m.group(1) + ' '.join(c for c in m.group(2).split() if c not in ('open', 'closing')) + m.group(3), html, count=1)
     html = re.sub(r'(<div id="modal-overlay"[^>]*)aria-hidden="false"', r'\1aria-hidden="true"', html, count=1)
     html = re.sub(r'(<div id="reading-progress"[^>]*?)\s*style="[^"]*"', r'\1', html, count=1)
+    # js/glow-cursor.js adds this element again when the page opens
+    html = re.sub(r'<div id="glow-cursor-root".*?</div>', '', html)
     return html
 
 async def main():

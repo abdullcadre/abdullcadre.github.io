@@ -258,18 +258,18 @@ body.modal-open #scroller { overflow: hidden; }
     border: 1px solid var(--border);
     border-radius: 18px;
     max-width: 560px; width: 100%;
-    max-height: 85dvh;
-    overflow-y: auto;
+    max-height: calc(100dvh - 24px);
+    display: flex; flex-direction: column;
+    overflow: hidden;
     padding: 28px;
     opacity: 0;
     transform: translateY(20px) scale(0.97);
     transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 24px 60px rgba(0,0,0,0.4);
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
 }
-.modal-panel::-webkit-scrollbar { width: 6px; }
-.modal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+/* Dialogs never scroll: the picture takes the space left over and shrinks on low screens */
+.modal-panel > * { flex-shrink: 0; }
+.modal-panel > .project-thumb { flex: 0 1 auto; height: auto; min-height: 0; margin-bottom: 16px; }
 .modal-overlay.open .modal-panel { opacity: 1; transform: translateY(0) scale(1); }
 .modal-overlay.closing .modal-panel { opacity: 0; transform: translateY(14px) scale(0.98); }
 
@@ -320,7 +320,7 @@ body.modal-open #scroller { overflow: hidden; }
 
 @media (max-width: 768px) {
     .modal-overlay { padding: 12px; }
-    .modal-panel { padding: 22px; max-height: 88dvh; }
+    .modal-panel { padding: 20px; }
     .modal-title { font-size: 1.15rem; }
     .modal-icon { width: 42px; height: 42px; }
     .modal-icon svg, .modal-icon i { width: 20px; height: 20px; }
@@ -344,6 +344,15 @@ body.modal-open #scroller { overflow: hidden; }
 
 /* Certificates */
 .cert-badge { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 10px; font-weight: 600; color: var(--accent); }
+@media (max-height: 640px) {
+    .modal-overlay { padding: 12px; }
+    .modal-panel { padding: 18px; }
+    .modal-head { margin-bottom: 12px; }
+    .modal-desc { line-height: 1.5; margin-bottom: 12px; }
+    .modal-meta { margin-bottom: 12px; }
+    .modal-meta-cell { padding: 7px 12px; }
+}
+@media (max-height: 400px) { .modal-panel > .project-thumb { display: none; } }
 /* The certificate modal fits the screen without scrolling: the image takes the space left over */
 .modal-panel.has-cert { display: flex; flex-direction: column; max-width: 760px; max-height: calc(100dvh - 24px); overflow: hidden; padding: clamp(14px, 3vw, 24px); }
 .has-cert > * { flex-shrink: 0; }
