@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart TV Remote: o telemóvel é o comando da sua TV</title>
+<meta name="description" content="Aplicação Android que comanda TVs com Android pelo Wi-Fi: comando, touchpad, teclado, ficheiros, ecrã da TV e letreiro. Sem conta e sem publicidade.">
+<meta name="author" content="Abdul Cadre">
+<meta name="theme-color" content="#DE3A1F">
+<link rel="canonical" href="https://abdullcadre.github.io/smarttvremote/">
+<link rel="alternate" hreflang="pt" href="https://abdullcadre.github.io/smarttvremote/">
+<link rel="alternate" hreflang="en" href="https://abdullcadre.github.io/smarttvremote/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart TV Remote: o telemóvel é o comando da sua TV">
+<meta property="og:description" content="Aplicação Android que comanda TVs com Android pelo Wi-Fi: comando, touchpad, teclado, ficheiros, ecrã da TV e letreiro. Sem conta e sem publicidade.">
+<meta property="og:url" content="https://abdullcadre.github.io/smarttvremote/">
+<meta property="og:image" content="https://abdullcadre.github.io/smarttvremote/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/smarttvremote.svg">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="smarttvremote.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="img/smarttvremote.svg" alt="" width="34" height="34">Smart TV Remote</a>
+<nav><a href="#preparar">Preparar a TV</a><a href="#funcoes">Funções</a><a href="#suporte">Suporte</a></nav>
+<a class="lang" href="en/" hreflang="en" lang="en">English</a>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div class="intro"><h1>Perdeu o comando?<br>Use o telemóvel</h1>
+<div class="say"><p>O Smart TV Remote comanda TVs com Android pelo Wi-Fi de casa, sem conta e sem publicidade.</p></div>
+<div class="get"><div class="acts"><a class="btn" href="#preparar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/></svg><span><b>Preparar a TV</b><small>Três passos, uma só vez</small></span></a><a class="btn v" href="https://github.com/abdullcadre/Remote_SmarTV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span><b>GitHub</b><small>Código da aplicação</small></span></a></div>
+<p class="note">A aplicação chega brevemente à Google Play. Enquanto isso, experimente o comando aqui em baixo.</p></div></div>
+<div class="demo" data-playing="A reproduzir" data-paused="Em pausa" data-muted="Sem som">
+<div class="rc" role="group" aria-label="Comando"><div><button type="button" data-k="power" style="--x:16;--y:20;--w:56;--h:56" aria-label="Ligar ou desligar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></button>
+<span class="t tv" style="--x:84;--y:20;--w:192;--h:56">TV da sala</span>
+<button type="button" data-k="mute" style="--x:288;--y:20;--w:56;--h:56" aria-label="Silêncio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg></button>
+<span class="s" style="--x:65;--y:100;--w:230;--h:230"></span>
+<button type="button" data-k="up" class="f" style="--x:145;--y:104;--w:70;--h:66" aria-label="Cima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<button type="button" data-k="down" class="f" style="--x:145;--y:260;--w:70;--h:66" aria-label="Baixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button type="button" data-k="left" class="f" style="--x:69;--y:180;--w:66;--h:70" aria-label="Esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" data-k="right" class="f" style="--x:225;--y:180;--w:66;--h:70" aria-label="Direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<button type="button" data-k="ok" class="ok" style="--x:132;--y:167;--w:96;--h:96" aria-label="OK">OK</button>
+<span class="s" style="--x:40;--y:364;--w:64;--h:170"></span>
+<button type="button" data-k="volup" class="f" style="--x:40;--y:364;--w:64;--h:60" aria-label="Mais volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<span class="t level" style="--x:40;--y:424;--w:64;--h:50">VOL</span>
+<button type="button" data-k="voldown" class="f" style="--x:40;--y:474;--w:64;--h:60" aria-label="Menos volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" data-k="home" style="--x:118;--y:364;--w:56;--h:56" aria-label="Início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+<button type="button" data-k="play" style="--x:186;--y:364;--w:56;--h:56" aria-label="Reproduzir ou pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l9-7z"/><path d="M17 5v14M21 5v14"/></svg></button>
+<button type="button" data-k="back" style="--x:118;--y:454;--w:124;--h:70" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+<span class="s" style="--x:256;--y:364;--w:64;--h:170"></span>
+<button type="button" data-k="chup" class="f" style="--x:256;--y:364;--w:64;--h:60" aria-label="Canal seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<span class="t " style="--x:256;--y:424;--w:64;--h:50">CH</span>
+<button type="button" data-k="chdown" class="f" style="--x:256;--y:474;--w:64;--h:60" aria-label="Canal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+<div class="out"><div class="tv-set" role="img" aria-label="TV de demonstração">
+<div class="home"><b>O que vamos ver hoje?</b><div class="tiles"><span style="--c:linear-gradient(135deg,#8E2A1A,#DE3A1F)">Filmes</span><span style="--c:linear-gradient(135deg,#5B2A86,#8450E8)">Música</span><span style="--c:linear-gradient(135deg,#0B5E4B,#1FA855)">Fotos</span><span style="--c:linear-gradient(135deg,#1D3F8A,#3B7DED)">Notícias</span></div></div>
+<div class="open" hidden><div><b></b><small></small></div></div>
+<div class="sign" hidden><span></span></div>
+<div class="vol" hidden></div>
+<div class="off" hidden></div></div><div class="stand"></div>
+<form><label class="field" for="letreiro"><span>Ou escreva um letreiro para a TV</span></label><div class="line"><input id="letreiro" value="Bem-vindos a Xai-Xai" maxlength="80" autocomplete="off"><button class="btn" type="submit">Passar na TV</button></div></form><noscript><p class="note">Para usar esta demonstração, active o JavaScript no navegador.</p></noscript></div>
+</div></div></div>
+
+<section id="preparar"><div class="wrap"><h2>Prepare a TV uma só vez</h2><p class="lead">A aplicação usa a depuração por rede do Android. É uma opção da própria TV, que vem desligada.</p>
+<ol class="steps"><li><h3>Mostre as opções de programador</h3><p>Na TV, em Definições, Preferências do dispositivo, Acerca de, carregue 7 vezes em Compilação (Build).</p></li><li><h3>Ligue a depuração</h3><p>Em Opções de programador, active a Depuração USB ou a Depuração por rede.</p></li><li><h3>Aceite o telemóvel</h3><p>Abra a aplicação no mesmo Wi-Fi. Quando a TV perguntar se permite a depuração, marque Permitir sempre e carregue em OK.</p></li></ol>
+<p class="warn"><strong>A sua TV é compatível?</strong> Funciona com Android TV e Google TV que aceitam a depuração por rede na porta 5555. As TVs que só oferecem a depuração sem fios com código ainda não são suportadas, nem as de outros sistemas, como Tizen e webOS.</p></div></section>
+
+<section id="funcoes" class="more"><div class="wrap"><h2>Mais do que um comando</h2>
+<dl><div><dt>Comando completo</dt><dd>Direccional, números, volume, canais e atalhos. Os botões mostram se a TV está sem som, em pausa ou desligada.</dd></div><div><dt>Touchpad</dt><dd>Deslize para mover, toque para escolher e mantenha premido para voltar.</dd></div><div><dt>Teclado</dt><dd>Escreva no telemóvel e o texto aparece na TV enquanto escreve.</dd></div><div><dt>Ficheiros</dt><dd>Veja as pastas da TV, envie ficheiros do telemóvel e guarde os da TV.</dd></div><div><dt>Ecrã da TV</dt><dd>Veja no telemóvel o que está na TV e toque na imagem para a controlar.</dd></div><div><dt>Letreiro</dt><dd>Um texto a passar em ecrã inteiro na TV, com a cor, o tamanho e a velocidade que escolher. Serve para uma loja, uma recepção ou uma festa.</dd></div></dl></div></section>
+
+<section class="pc"><div class="wrap edit"><div><h2>Também no computador</h2><p class="lead">Há uma versão para computador, com o mesmo aspecto. Por agora, está disponível como código, no GitHub.</p></div>
+<ul class="plain"><li><strong>Ecrã da TV com rato e teclado</strong>, como num acesso remoto.</li><li><strong>Ficheiros lado a lado</strong>, com arrastar e largar.</li><li><strong>Aplicações da TV:</strong> abrir, parar, instalar e desinstalar.</li><li><strong>Capturas e gravação</strong> do ecrã da TV.</li></ul></div></section>
+
+<section class="priv"><div class="wrap"><h2>Fica tudo na sua rede</h2><div><p>O Smart TV Remote não exige conta, não tem publicidade e não envia dados a nenhum servidor. O telemóvel fala directamente com a TV.</p><p>A demonstração desta página trabalha só no seu navegador.</p><p><a href="privacidade.html">Ler a política de privacidade</a></p></div></div></section>
+
+<section id="suporte" class="help"><div class="wrap"><div><h2>Suporte</h2><p class="lead">Encontrou um problema ou tem uma dúvida? Escreva e diga o modelo da TV e a versão da aplicação; está em Definições.</p><a class="mail" href="mailto:abdullcadre@gmail.com?subject=Smart%20TV%20Remote">abdullcadre@gmail.com</a></div>
+<div><details><summary>A aplicação não encontra a TV. E agora?</summary><p>Confirme que o telemóvel e a TV estão no mesmo Wi-Fi e que a depuração está ligada na TV. Também pode escrever o IP da TV, que aparece nas definições de rede dela.</p></details><details><summary>É seguro ligar a depuração?</summary><p>A depuração dá controlo total da TV a quem a autorizar. Ligue-a só em redes de confiança, aceite apenas os seus aparelhos e desligue-a quando já não precisar.</p></details><details><summary>O que é instalado na TV?</summary><p>Nada, para usar o comando. Só o Letreiro precisa da aplicação na TV: é instalada na primeira vez que o usar e pode desinstalá-la quando quiser.</p></details><details><summary>Preciso de internet?</summary><p>Não. Basta que o telemóvel e a TV estejam na mesma rede Wi-Fi.</p></details><details><summary>Que telemóvel preciso?</summary><p>Um telemóvel com Android 5 ou mais recente.</p></details><details><summary>Um botão não faz nada na minha TV. Porquê?</summary><p>Algumas TVs ignoram certos botões, como SETUP e SOURCE. Os restantes continuam a funcionar.</p></details></div></div></section>
+</main>
+<footer><div class="wrap">
+<p>Criado por <a href="https://abdullcadre.github.io/">Abdul Cadre</a></p>
+<a href="privacidade.html">Privacidade</a>
+<a href="https://github.com/abdullcadre/Remote_SmarTV">GitHub</a>
+</div></footer>
+<script src="smarttvremote.js"></script>
+</body>
+</html>

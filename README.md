@@ -13,6 +13,7 @@ Static site hosted on GitHub Pages: https://abdullcadre.github.io/
 - `img/projects/` — project thumbnails (WebP).
 - `lotedoc/` — LoteDoc product page, support and privacy policy, in Portuguese and English (`en/`). Plain HTML, separate from the portfolio: no build step.
 - `quotey/` — Quotey product page, with a working demo, support and privacy policy, in Portuguese and English (`en/`). Plain HTML, no build step.
+- `smarttvremote/` — Smart TV Remote product page, with a working demo, support and privacy policy, in Portuguese and English (`en/`). Plain HTML, no build step.
 
 ## Development
 
