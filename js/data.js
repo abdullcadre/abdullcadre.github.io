@@ -19,7 +19,7 @@ window.PORTFOLIO_DATA = {
     "actions": {
       "contact": "Get in touch",
       "viewCV": "View CV",
-      "cvUrl": "cv/en/"
+      "cvUrl": "cv/"
     },
 
     "hero": {

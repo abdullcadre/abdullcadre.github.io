@@ -809,6 +809,10 @@
         requestAnimationFrame(() => updateActiveNav());
         initSmoothScroll();
 
+        // Chegar de outra página com #secção (por exemplo, do CV)
+        const target = /^#[\w-]+$/.test(location.hash) && document.querySelector(`.snap-section${location.hash}`);
+        if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+
         const hint = document.getElementById('scroll-hint');
         if (hint && scroller) {
             scroller.addEventListener('scroll', () => {
