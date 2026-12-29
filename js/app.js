@@ -344,6 +344,7 @@
         const projectsTrack = document.getElementById('projects-track');
         const projList = t.projects?.list || [];
         const openPage = state.currentLang === 'pt' ? 'Abrir página' : 'Open Page';
+        const watchVideo = state.currentLang === 'pt' ? 'Ver vídeo' : 'Watch video';
         if (projectsTrack) projectsTrack.innerHTML = projList.map((p, i) => `
             <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
                 <div>
@@ -351,6 +352,7 @@
                     <div class="cov-row">
                         <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">${icon(p.icon, 'w-4 h-4')}</div>
                         ${p.siteUrl ? `<a class="card-link" href="${p.siteUrl}" target="_blank" rel="noopener" draggable="false" aria-label="${openPage}: ${escapeHtml(p.title)}">${openPage}${icon('external-link', 'w-3.5 h-3.5')}</a>` : ''}
+                        ${p.videoUrl ? `<a class="card-link" href="${p.videoUrl}" target="_blank" rel="noopener" draggable="false" aria-label="${watchVideo}: ${escapeHtml(p.title)}">${watchVideo}${icon('play', 'w-3.5 h-3.5')}</a>` : ''}
                     </div>
                     <h3 class="text-sm font-semibold mb-1.5">${p.title}</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">${p.description}</p>
@@ -725,8 +727,9 @@
         const card = e.target.closest('[data-modal-id]');
         if (card && !e.target.closest('a, button')) {
             const data = CARD_DATA[card.getAttribute('data-modal-id')];
-            // A project with its own page opens it at once; the others have only the dialog
-            if (data?.siteUrl) window.open(data.siteUrl, '_blank', 'noopener');
+            // A project with its own page or video opens it at once; the others have only the dialog
+            const url = data?.siteUrl || data?.videoUrl;
+            if (url) window.open(url, '_blank', 'noopener');
             else if (data) openModal(data);
         }
     });
