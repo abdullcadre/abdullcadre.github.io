@@ -53,7 +53,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "projects": {
-      "tag": "Portfolio",
       "title": "Selected Projects",
       "subtitle": "Mobile and full-stack applications built for real-world use, including apps published on Google Play.",
       "b4xLink": "View all my work",
@@ -76,7 +75,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "education": {
-      "tag": "Academic background",
       "title": "Education",
       "subtitle": "Academic background oriented towards information technology.",
       "list": [
@@ -88,7 +86,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "contact": {
-      "tag": "Contact",
       "title": "Get in Touch",
       "subtitle": "",
       "items": [
@@ -159,7 +156,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "projects": {
-      "tag": "Portfólio",
       "title": "Projectos Seleccionados",
       "subtitle": "Aplicações móveis e web desenvolvidas para uso real, incluindo apps publicadas na Google Play.",
       "b4xLink": "Ver todos os trabalhos",
@@ -182,7 +178,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "education": {
-      "tag": "Formação académica",
       "title": "Formação Académica",
       "subtitle": "Percurso académico orientado para as tecnologias de informação.",
       "list": [
@@ -194,7 +189,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "contact": {
-      "tag": "Contactos",
       "title": "Entrar em Contacto",
       "subtitle": "",
       "items": [

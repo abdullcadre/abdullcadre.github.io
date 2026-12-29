@@ -329,7 +329,6 @@
         initCarousel('skills-track', 'skills-dots', 'skills-prev', 'skills-next');
 
         // PROJECTS
-        setText('projects-tag', t.projects?.tag);
         setText('projects-title', t.projects?.title);
         setText('projects-subtitle', t.projects?.subtitle);
         setText('projects-store-link', t.projects?.storeLink);
@@ -364,7 +363,6 @@
         initCoverflow('projects-track', 'projects-dots', 'projects-prev', 'projects-next');
 
         // EDUCATION
-        setText('education-tag', t.education?.tag);
         setText('education-title', t.education?.title);
         setText('education-subtitle', t.education?.subtitle);
         (t.education?.list || []).forEach((e, i) => { CARD_DATA[`edu-${i}`] = { type: 'education', ...e }; });
@@ -380,7 +378,6 @@
         `).join('');
         initCarousel('education-track', 'education-dots', 'education-prev', 'education-next');
 
-        setText('contact-tag', t.contact?.tag || 'Contacts');
         setText('contact-title', t.contact?.title);
 
         const contactList = document.getElementById('contact-list');
