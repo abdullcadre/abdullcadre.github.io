@@ -18,8 +18,8 @@ window.PORTFOLIO_DATA = {
 
     "actions": {
       "contact": "Get in touch",
-      "downloadCV": "Download CV",
-      "cvUrl": "https://drive.google.com/uc?export=download&id=1k19gc77YrECmLnP6qAKEe-o22ovPdIRk"
+      "viewCV": "View CV",
+      "cvUrl": "cv/en/"
     },
 
     "hero": {
@@ -121,8 +121,8 @@ window.PORTFOLIO_DATA = {
 
     "actions": {
       "contact": "Entrar em contacto",
-      "downloadCV": "Descarregar CV",
-      "cvUrl": "https://drive.google.com/uc?export=download&id=1k19gc77YrECmLnP6qAKEe-o22ovPdIRk"
+      "viewCV": "Ver CV",
+      "cvUrl": "cv/"
     },
 
     "hero": {

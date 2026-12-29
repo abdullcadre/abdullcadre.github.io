@@ -292,7 +292,7 @@
         setText('hero-name', t.hero?.name);
         setText('hero-subtitle', t.hero?.subtitle);
         setText('btn-contact', t.actions?.contact);
-        setText('btn-cv', t.actions?.downloadCV);
+        setText('btn-cv', t.actions?.viewCV);
         setText('inspector-location', t.hero?.inspector?.location);
         setText('inspector-email', t.hero?.inspector?.email);
         const stackEl = document.getElementById('inspector-stack');
@@ -601,10 +601,10 @@
         }
     });
 
-    function downloadCV() {
+    function openCV() {
         const t = state.data[state.currentLang];
         const url = (t.actions && t.actions.cvUrl) || '#';
-        window.open(url, '_blank', 'noopener,noreferrer');
+        window.location.href = url;
     }
 
     // ============================================================
