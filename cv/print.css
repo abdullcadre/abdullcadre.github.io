@@ -1,5 +1,4 @@
-/* CV em A4, para imprimir. O PDF é feito com o mesmo desenho. */
-.screen-only,#glow-cursor-root{display:none!important}html[lang=pt] .print-only[data-cv=en],html[lang=en] .print-only[data-cv=pt]{display:none}
+/* CV em folhas A4 (a4.html): é o que se imprime e se guarda em PDF. */
 @page{size:A4;margin:0}*,*:before,*:after{box-sizing:border-box}*{margin:0;padding:0}
 :root{--ink:#17171B;--text:#2B2B31;--mute:#55555F;--line:#C6C6D0;--panel:#F3F3F7;--ax:28px;--gap:10px}
 body{font:400 13px/19px Inter,"Segoe UI",sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}ul{list-style:none}svg{display:block}
@@ -28,3 +27,8 @@ h3{font-size:13.6px;line-height:18px;font-weight:600;color:var(--ink)}.o{color:v
 .rf{display:grid;gap:8px}.rf .o a{color:inherit}.sg{display:block;width:210px;height:auto;margin-top:10px}aside .rf h3{font-size:12px}aside .rf .o{font-size:12px}
 .pg{position:relative}
 .wm{position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;grid-template-rows:repeat(3,1fr);place-items:center;overflow:hidden}.wm b{font-size:58px;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:#6E6E7A;opacity:.1;transform:rotate(-28deg)}
+.noside aside{visibility:hidden}.ic svg,.ct svg{stroke-width:2}
+@media screen{html{background:transparent}.pg+.pg{margin-top:24px}.pg{box-shadow:0 1px 10px rgba(23,23,27,.16)}}
+/* Versão apertada, usada só quando evita mais uma folha */
+.tight section+section,.tight .p2 aside section+section{margin-top:15px}.tight h2{margin-bottom:8px}.tight .kv>div+div,.tight .p2 .kv>div+div{margin-top:4px}.tight .tl>li,.tight .p2 .tl>li{--g:9px}.tight .ct li{margin-top:4px}.tight .pr>div+div{margin-top:6px}.tight .id{padding:22px 20px 18px}.tight .sb{padding-top:18px}
+aside h2 small{display:none}main .rf{grid-template-columns:1fr 1fr;gap:8px 16px}

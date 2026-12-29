@@ -1,11 +1,8 @@
-(function(){var H=document.documentElement,D=window.PORTFOLIO_DATA;
-function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function txt(id,v){var e=document.getElementById(id);if(e&&v)e.textContent=v}
-function lang(l){H.lang=l;var t=D[l];txt('lang-label',l.toUpperCase());txt('brand-name',t.brandName);txt('brand-location',t.brandLocation);txt('footer-rights',t.footer.rights);txt('footer-tag',t.footer.tag);
-t.nav.forEach(function(n){document.querySelectorAll('[data-nav="'+n.id+'"]').forEach(function(a){if(a.closest('.mobile-nav'))a.setAttribute('aria-label',n.label);else a.textContent=n.label})});
-document.title='CV | Abdul Cadre';document.getElementById('lang-btn').setAttribute('aria-label',l==='pt'?'Mudar para inglês':'Switch to Portuguese');theme(get('theme','dark'))}
-function theme(t){H.classList.toggle('dark',t==='dark');H.classList.toggle('light',t!=='dark');document.getElementById('theme-btn').setAttribute('aria-label',H.lang==='pt'?(t==='dark'?'Tema claro':'Tema escuro'):(t==='dark'?'Light theme':'Dark theme'));
-document.querySelectorAll('#theme-btn [data-t]').forEach(function(s){s.style.display=s.getAttribute('data-t')===(t==='dark'?'sun':'moon')?'block':'none'})}
-document.getElementById('lang-btn').addEventListener('click',function(){var l=H.lang==='pt'?'en':'pt';put('lang',l);lang(l)});
-document.getElementById('theme-btn').addEventListener('click',function(){var t=H.classList.contains('dark')?'light':'dark';put('theme',t);theme(t)});
-lang(get('lang','en')==='pt'?'pt':'en')})();
+/* Página pública do CV */
+(function(){var box=document.getElementById('cv-doc'),frame;
+function print(){var l=document.documentElement.lang,old=document.title;document.title='Abdul-Cadre-CV-'+l.toUpperCase();if(frame)frame.remove();
+frame=document.createElement('iframe');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-9999px;top:0;width:900px;height:1200px;border:0';frame.src='a4.html?print&lang='+l;document.body.appendChild(frame);
+setTimeout(function(){document.title=old},4000)}
+CVShell.onLang(function(l){box.lang=l;box.innerHTML=CV.screen(CV_DATA,l,{base:'../'});if(window.lucide)lucide.createIcons();document.getElementById('cv-print').addEventListener('click',print)});
+// Ctrl+P imprime as folhas A4, não a página
+addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='p'){e.preventDefault();print()}})})();

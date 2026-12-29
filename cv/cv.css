@@ -1,6 +1,5 @@
 /* CV: usa as cores, letras e cabeçalho do site (css/style.css). Só aqui fica a grelha do documento. */
-.print-only{display:none}
-html[lang=pt] [data-cv=en],html[lang=en] [data-cv=pt]{display:none!important}
+.cv-panel [hidden]{display:none!important}
 .cv-page{min-height:100dvh;padding:92px 0 80px;--mute:#565D6B}.dark .cv-page{--mute:#A7AEBA}
 .cv-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:40px;font-size:14px;line-height:22px}
 .cv-panel ul{list-style:none;margin:0;padding:0}.cv-panel svg{display:block;flex:none}

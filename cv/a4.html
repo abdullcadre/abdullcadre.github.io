@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CV | Abdul Cadre</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/fonts.css?v=c4b0c616"><link rel="stylesheet" href="print.css?v=0eda13fc"></head>
+<body><div id="a4"></div>
+<script src="../js/vendor/lucide.min.js?v=ba7d3dce"></script><script src="cv-data.js?v=bdc53e71"></script><script src="cv-render.js?v=f2234d9a"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),root=document.getElementById('a4');
+  // O gestor chama isto a cada alteração
+  window.draw=function(d,l,wm){document.documentElement.lang=l;return document.fonts.load('600 13px Inter').then(function(){return document.fonts.load('400 13px Inter')}).then(function(){return document.fonts.load('700 13px Inter')}).then(function(){
+    return CV.a4(d,l,{root:root,base:'',site:'https://abdullcadre.github.io/',wm:wm})})};
+  window.ready=function(){return Promise.all([].map.call(document.images,function(i){return i.decode().catch(function(){})}))};
+  if(!q.has('manual'))draw(CV_DATA,q.get('lang')==='en'?'en':'pt',q.get('wm')!=='0').then(ready).then(function(){document.body.dataset.ready='1';if(q.has('print'))print()});
+})();
+</script></body></html>
