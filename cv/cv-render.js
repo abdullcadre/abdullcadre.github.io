@@ -43,6 +43,7 @@
   const shortUrl = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
   // ---------- Ecrã: o CV dentro do portfólio ----------
+  const top = l => `<div class="cv-top"><h1>Curriculum Vitae</h1><div class="cv-act"><button type="button" class="cv-btn" id="cv-print">${icon('printer')}${L[l].print}</button><a class="cv-btn pri" href="Abdul-Cadre-CV-${l.toUpperCase()}.pdf" download>${icon('download')}${L[l].pdf}</a></div></div>`;
   function screen(d, l, o) {
     const t = L[l], b = o.base, h = k => `<h2><span class="cv-ic">${icon(ICON[k])}</span>${t[k]}</h2>`;
     const sec = (k, has, html) => has ? `<section>${h(k)}${html}</section>` : '';
@@ -50,7 +51,7 @@
     const tl = (title, sub, date, now, pts, note) => `<li${now ? ' class="now"' : ''}><div class="cv-jh"><h3>${esc(title)}</h3><span class="cv-d">${esc(date)}</span></div><p class="cv-m">${esc(sub)}</p>${pts.length ? `<ul class="cv-bl">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${note ? `<p>${esc(note)}</p>` : ''}</li>`;
     const S = on(d.skills), W = on(d.software), C = on(d.certificates), A = on(d.awards), G = on(d.languages), P = on(d.projects), X = on(d.experience), E = on(d.education), R = on(d.references), dec = d.declaration;
     const left2 = sec('certificates', C.length, kv(C.map(c => `<div><b>${link(url(c.url, b), tx(c.name, l))}</b><span>${esc(certMeta(c))}</span></div>`))) + sec('awards', A.length, kv(A.map(a => `<div><b>${esc(tx(a.name, l))}</b><span>${esc(tx(a.place, l))}</span></div>`))) + sec('languages', G.length, `<p class="cv-in">${esc(langs(d, l))}</p>`);
-    return `<article class="cv-panel"><div class="cv-top"><h1>Curriculum Vitae</h1><div class="cv-act"><button type="button" class="cv-btn" id="cv-print">${icon('printer')}${t.print}</button><a class="cv-btn pri" href="Abdul-Cadre-CV-${l.toUpperCase()}.pdf" download>${icon('download')}${t.pdf}</a></div></div>
+    return `<article class="cv-panel">${top(l)}
 <div class="cv-grid"><div class="cv-left"><aside class="cv-side"><div class="cv-id"><img src="photo.jpg" width="136" height="136" alt="${esc(d.profile.name)}"><p>${esc(d.profile.name)}</p><p>${lines(tx(d.profile.role, l)).map(esc).join('<br>')}</p></div>
 ${sec('contacts', on(d.contacts).length, `<ul class="cv-ct">${on(d.contacts).map(c => contact(c, l)).join('')}</ul>`)}${sec('skills', S.length, kv(S.map(s => `<div><b>${esc(tx(s.name, l))}</b><span>${esc(tx(s.items, l))}</span></div>`)))}${sec('software', W.length, `<ul class="cv-chips cv-in">${W.map(s => `<li>${esc(tx(s.name, l))}</li>`).join('')}</ul>`)}</aside>${left2 ? `<aside class="cv-side b">${left2}</aside>` : ''}</div>
 <div>${sec('about', tx(d.profile.about, l), `<p class="cv-in">${esc(tx(d.profile.about, l))}</p>`)}${sec('projects', P.length, `<div class="cv-pr cv-in">${P.map(p => { const u = url(tx(p.url, l), b); return `<div><h3>${esc(p.name)}</h3><p class="cv-m">${esc(tx(p.platform, l))}</p><p>${esc(tx(p.text, l))}</p>${u ? `<p>${link(u, t.open).replace(' target="_blank" rel="noopener"', '')}</p>` : ''}</div>`; }).join('')}</div>`)}
@@ -120,5 +121,5 @@ ${sec('references', R.length, `<div class="cv-pr cv-rf cv-in">${R.map(r => `<div
     if (window.lucide) lucide.createIcons();
     return pages.length;
   }
-  window.CV = { L, tx, on, period, lines, screen, a4, esc };
+  window.CV = { L, tx, on, period, lines, top, screen, a4, esc };
 })();

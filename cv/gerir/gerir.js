@@ -1,5 +1,5 @@
 /* Gestor do CV. Guarda o rascunho neste navegador; "Guardar no site" escreve cv/cv-data.js na pasta do portfólio. */
-(function () {
+window.startCV = function () {
   const { tx, on, esc, period } = window.CV, KEY = 'cv-draft', $ = s => document.querySelector(s);
   const U = {
     pt: { title: 'Gerir CV', same: 'Igual ao publicado', dirty: 'Rascunho guardado neste navegador, por publicar', save: 'Guardar no site', print: 'Imprimir', wm: 'Marca de água', edit: 'Editar', see: 'Ver folha', add: 'Adicionar', up: 'Subir', down: 'Descer', hide: 'Esconder do CV', show: 'Mostrar no CV', del: 'Apagar', gone: 'Apagado.', undo: 'Desfazer', empty: 'Ainda não há nada aqui.', miss: 'Falta em português', hidden: 'Escondido', pages: n => n === 1 ? '1 folha A4' : n + ' folhas A4', pick: 'Escolher imagem', untitled: 'Sem título',
@@ -181,4 +181,4 @@
   addEventListener('resize', fit);
   frame.addEventListener('load', preview);
   CVShell.onLang(l => { lang = l; $('#g-t').textContent = t().title; document.title = t().title + ' | Abdul Cadre'; $('#g-savet').textContent = t().save; $('#g-printt').textContent = t().print; $('#g-wmt').textContent = t().wm; $('[data-v=edit]').textContent = t().edit; $('[data-v=see]').textContent = t().see; status(); render(); preview(); });
-})();
+};

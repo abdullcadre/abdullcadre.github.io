@@ -39,3 +39,8 @@
 [data-view=edit] .g-prev{position:absolute!important;left:-9999px;top:0;width:360px}.g-h .cv-btn,.g-file .cv-btn,.g-bt .cv-btn{flex:none}.g-file{flex-wrap:wrap}.g-file input{flex:1 1 100%!important}[data-view=see] .g-edit{display:none}.g-prev{position:static}.g-paper{height:auto;max-height:none}
 .g-tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 18px;padding:0 16px;scrollbar-width:none}.g-tab{flex:none;min-height:40px}.g-tab.pub{margin-left:0}.g-top .cv-act{width:100%}.g-ib{width:36px;height:44px}.g-fd input:not([type=checkbox]):not([type=file]),.g-fd textarea,.g-fd select{font-size:16px!important;min-height:44px}.g-toast{bottom:92px;width:max-content}}
 @media (max-width:480px){.g-f{grid-template-columns:1fr}.g-row{flex-wrap:wrap}.g-ti{flex-basis:100%}.g-row .g-ib:first-of-type{margin-left:auto}}
+/* Entrada com chave */
+.g-lock{width:min(380px,100%);margin:clamp(24px,12vh,120px) auto 0;padding:32px}.g-lock:has(#lock[hidden]),#g[hidden]{display:none}
+.g-lk{display:flex;align-items:center;gap:12px;margin-bottom:20px}.g-lk h1{margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em}
+.g-kf{position:relative}.g-fd .g-kf input{padding-right:48px!important}.g-kf .g-ib{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px}
+.g-lock .cv-btn{width:100%;min-height:42px;margin-top:16px;font-size:13.5px}.cv-act .g-lkb{width:36px;padding:0;flex:none}@media (max-width:900px){.cv-act .g-lkb{width:44px}}
