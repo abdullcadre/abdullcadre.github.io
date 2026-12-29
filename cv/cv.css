@@ -42,3 +42,4 @@
 /* Folhas A4 na página pública */
 .cv-bar{padding:20px 24px}.cv-bar .cv-top{margin:0}#cv-doc:has(#cv-sheets){max-width:920px;margin:0 auto}
 #cv-sheets{position:relative;margin-top:20px;overflow:hidden;min-height:60vh}#cv-sheets iframe{position:absolute;left:0;top:0;width:794px;border:0;transform-origin:0 0}
+@media (max-width:760px){.cv-bar{padding:10px 10px 10px 16px}.cv-bar .cv-top{flex-wrap:nowrap}.cv-bar .cv-top h1{font-size:20px;line-height:28px}.cv-bar .cv-act{width:auto;gap:8px}.cv-bar .cv-btn{flex:none;width:44px;height:44px;padding:0}.cv-bar .cv-btn span{display:none}.cv-bar .cv-btn svg{width:18px;height:18px}#cv-sheets{margin-top:12px;min-height:0}}
