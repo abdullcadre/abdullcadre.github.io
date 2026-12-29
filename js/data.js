@@ -35,7 +35,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "skills": {
-      "tag": "Technical skills",
       "title": "Skills & Specialties",
       "subtitle": "Competencies developed in academic and professional contexts.",
       "list": [
@@ -142,7 +141,6 @@ window.PORTFOLIO_DATA = {
     },
 
     "skills": {
-      "tag": "Competências técnicas",
       "title": "Especialidades",
       "subtitle": "Competências desenvolvidas em contextos académicos e profissionais.",
       "list": [

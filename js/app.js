@@ -311,7 +311,6 @@
         const heroSM = document.getElementById('hero-socials-mobile'); if (heroSM) heroSM.innerHTML = socialsMobile;
 
         // SKILLS
-        setText('skills-tag', t.skills?.tag);
         setText('skills-title', t.skills?.title);
         setText('skills-subtitle', t.skills?.subtitle);
         (t.skills?.list || []).forEach((s, i) => { CARD_DATA[`skill-${i}`] = { type: 'skill', ...s }; });
