@@ -5,9 +5,9 @@ window.SESSION_education = `<!-- EDUCATION -->
             <div class="relative z-10">
                 <div class="mb-4 sm:mb-5">
                     <h2 class="text-xl sm:text-3xl font-bold tracking-tight mb-2" id="education-title">Education</h2>
-                    <p class="text-xs sm:text-sm" style="color: var(--text-muted);" id="education-subtitle">Academic background oriented towards Information Technologies.</p>
                 </div>
                 <ol class="edu-list" id="education-list"></ol>
+                <a class="card-link edu-cv" id="education-cv" href="cv/"></a>
             </div>
         </div>
     </div>

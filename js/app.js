@@ -310,6 +310,26 @@
         const heroS = document.getElementById('hero-socials'); if (heroS) heroS.innerHTML = socialsDesktop;
         const heroSM = document.getElementById('hero-socials-mobile'); if (heroSM) heroSM.innerHTML = socialsMobile;
 
+        // ABOUT
+        setText('about-title', t.about?.title);
+        const aboutPhoto = document.getElementById('about-photo');
+        if (aboutPhoto) aboutPhoto.alt = t.about?.photoAlt || '';
+        const aboutText = document.getElementById('about-text');
+        if (aboutText) aboutText.innerHTML = (t.about?.text || []).map(p => `<p>${p}</p>`).join('');
+        const aboutCta = document.getElementById('about-cta');
+        if (aboutCta) { aboutCta.textContent = t.about?.cta || ''; aboutCta.href = t.about?.ctaUrl || '#contact'; }
+
+        // REVIEWS: each one links to the original post
+        setText('reviews-title', t.reviews?.title);
+        setText('reviews-subtitle', t.reviews?.subtitle);
+        const reviewsList = document.getElementById('reviews-list');
+        if (reviewsList) reviewsList.innerHTML = (t.reviews?.list || []).map(r => `
+            <figure>
+                <blockquote lang="en">${escapeHtml(r.text)}</blockquote>
+                <figcaption><strong>${escapeHtml(r.name)}</strong>, <a href="${r.url}" target="_blank" rel="noopener" aria-label="${t.reviews.readLabel}: ${escapeHtml(r.name)}">${r.date}</a></figcaption>
+            </figure>
+        `).join('');
+
         // SKILLS
         setText('skills-title', t.skills?.title);
         setText('skills-subtitle', t.skills?.subtitle);
@@ -359,7 +379,7 @@
 
         // EDUCATION
         setText('education-title', t.education?.title);
-        setText('education-subtitle', t.education?.subtitle);
+        setText('education-cv', t.education?.cvLink);
         const educationList = document.getElementById('education-list');
         if (educationList) educationList.innerHTML = (t.education?.list || []).map(e => `
             <li><span class="edu-year">${e.year}</span><div><h3>${e.level}</h3><p>${e.description}</p></div></li>
@@ -695,7 +715,7 @@
         const nav = (state.data[langKey] && state.data[langKey].nav) || [];
         const ids = nav.map(n => n.id).filter(Boolean);
 
-        const fallback = ['hero','skills','projects','education','contact'];
+        const fallback = ['hero','about','skills','projects','reviews','education','contact'];
         const order = ids.length ? ids : fallback;
 
         const contentEl = document.getElementById('scroller-content') || scrollerEl;

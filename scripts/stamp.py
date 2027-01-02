@@ -18,7 +18,7 @@ def stamp(html: str, folder: str = "") -> str:
     return re.sub(r'((?:src|href)=")((?!https?:)[^"?#]+\.(?:css|js)|(?:favicon|icon-192|apple-touch-icon)\.(?:ico|svg|png))(?:\?v=[^"]*)?"', version, html)
 
 if __name__ == "__main__":
-    pages = ["index.html"] + [p for app in ("lotedoc", "quotey", "smarttvremote", "abcmoz", "cv") for p in glob.glob(f"{app}/**/*.html", recursive=True)]
+    pages = ["index.html"] + [p for app in ("salespoint", "lotedoc", "quotey", "smarttvremote", "abcmoz", "cv") for p in glob.glob(f"{app}/**/*.html", recursive=True)]
     for page in pages:
         with open(page, encoding="utf-8", newline="") as f:
             old = f.read()

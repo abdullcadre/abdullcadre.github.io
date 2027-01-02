@@ -10,9 +10,11 @@ window.PORTFOLIO_DATA = {
 
     "nav": [
       { "id": "hero",      "label": "Home",      "icon": "house" },
+      { "id": "about",     "label": "About", "icon": "user-round" },
       { "id": "skills",    "label": "Skills",    "icon": "layers" },
       { "id": "projects",  "label": "Projects",  "icon": "folder-git-2" },
-      { "id": "education", "label": "Education", "icon": "graduation-cap" },
+      { "id": "reviews",   "label": "Reviews", "icon": "message-square-quote" },
+      { "id": "education", "label": "Experience", "icon": "briefcase" },
       { "id": "contact",   "label": "Contact",   "icon": "mail" }
     ],
 
@@ -32,6 +34,17 @@ window.PORTFOLIO_DATA = {
         "university": "Licungo University",
         "year": "2021"
       }
+    },
+
+    "about": {
+      "title": "About Me",
+      "photoAlt": "Photo of Abdul Cadre",
+      "text": [
+        "I am a web and mobile developer in Xai-Xai, Mozambique, with a degree in Computer Science. I also lecture at Save University.",
+        "I build management systems, Android apps and websites, from the first screen to the release. Some are my own products, such as SalesPoint and LoteDoc; others are made for clients, such as Ponto Digital, for a company in Brazil."
+      ],
+      "cta": "Tell me about your project",
+      "ctaUrl": "https://wa.me/258840122758?text=Hello%20Abdul%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20project."
     },
 
     "skills": {
@@ -60,28 +73,36 @@ window.PORTFOLIO_DATA = {
       "storeLink": "View my Google Play developer profile",
       "storeUrl": "https://play.google.com/store/apps/dev?id=8265678583658672495&hl=pt",
       "list": [
-        { "icon": "store", "tag": "Sales", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Point of sale for shops, bakeries and bottle stores: sales, stock, purchases, cash and reports. With a server or offline.", "tech": "Desktop, Android", "status": "New", "videoUrl": "https://youtu.be/rXc18ghm8QA" },
+        { "icon": "store", "tag": "Sales", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Point of sale for shops, bakeries and bottle stores: sales, stock, purchases, cash and reports. With a server or offline.", "tech": "Desktop, Android", "status": "New", "siteUrl": "salespoint/en/" },
+        { "icon": "map-pin", "tag": "HR", "title": "Ponto Digital", "image": "img/projects/ponto-digital.webp", "description": "Employees clock in and log their breaks on the phone, and the manager follows the day on a dashboard. Built with Elshadai Software, in Brazil.", "tech": "Web", "status": "Client project" },
         { "icon": "files", "tag": "Documents", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Creates certificates, letters and invitations in bulk from a template and an Excel list.", "tech": "Desktop, Android", "status": "New", "siteUrl": "lotedoc/en/" },
         { "icon": "tv", "tag": "Utilities", "title": "Smart TV Remote", "image": "img/projects/smart-tv-remote.webp", "description": "Turns your phone into the remote of an Android TV: touchpad, keyboard, files, TV screen and marquee.", "tech": "Android", "status": "New", "siteUrl": "smarttvremote/en/" },
         { "icon": "graduation-cap", "tag": "Education", "title": "ABCMOZ", "image": "img/projects/abc-moz.webp", "description": "Children learn by playing: letters, numbers, games and the culture of Mozambique. Offline, with no ads.", "tech": "Android", "status": "New", "siteUrl": "abcmoz/en/" },
-        { "icon": "clock", "tag": "Productivity", "title": "LaborLog Lite", "image": "img/projects/laborlog-lite.webp", "description": "Work-hours logging and lookup for Android.", "tech": "Android", "status": "Archived" },
-        { "icon": "message-square", "tag": "Lifestyle", "title": "Quotey", "image": "img/projects/quotey.webp", "description": "Turns sentences and code into images ready to share. Works offline.", "tech": "Android", "status": "New", "siteUrl": "quotey/en/" },
-        { "icon": "message-square", "tag": "Messaging", "title": "ChatApp v1.1", "image": "img/projects/chatapp.webp", "description": "Real-time chat built for Android with PHP and MySQL, suited to simple conversations.", "tech": "Android", "status": "Full-stack" },
-        { "icon": "user-check", "tag": "HR", "title": "Employee Attendance", "image": "img/projects/employee-attendance.webp", "description": "Attendance tracking with selfie capture, timestamp and location.", "tech": "Cross-platform", "status": "GPS tracking" },
-        { "icon": "wallet", "tag": "Finance", "title": "Financial Mobile App", "image": "img/projects/financial-app.webp", "description": "Card and transaction management with local SQLite storage.", "tech": "Android", "status": "Offline-first" },
-        { "icon": "bot", "tag": "AI", "title": "OpenAI API Integration", "image": "img/projects/openai-integration.webp", "description": "Integration of the GPT-3 API into Android apps.", "tech": "Android", "status": "AI integration" },
-        { "icon": "send", "tag": "Messaging", "title": "Bulk SMS Sender", "image": "img/projects/bulk-sms.webp", "description": "Sends SMS messages to multiple recipients at once, built for Android.", "tech": "Android", "status": "SMS" }
+        { "icon": "message-square", "tag": "Lifestyle", "title": "Quotey", "image": "img/projects/quotey.webp", "description": "Turns sentences and code into images ready to share. Works offline.", "tech": "Android", "status": "New", "siteUrl": "quotey/en/" }
+      ]
+    },
+
+    "reviews": {
+      "title": "What Developers Say",
+      "subtitle": "Comments on my UI kits, by members of the B4X forum.",
+      "readLabel": "Read on the forum",
+      "list": [
+        { "text": "how on earth you make such beautiful designs !! […] Really great talent you have.", "name": "AnandGupta", "date": "February 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977013" },
+        { "text": "What can I say other than absolutely gorgeous!", "name": "Unobtainius", "date": "February 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977951" },
+        { "text": "Amazing !!!! Fantastic again ! I sent payment for both.", "name": "Leandro Vaufran Stievano", "date": "February 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977689" },
+        { "text": "Great work done @Abdull Cadre. I just love the layouts.", "name": "ProjectGroup19", "date": "August 2023", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-947601" },
+        { "text": "Very good templates.", "name": "Rubsanpe (Rubén)", "date": "August 2022", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-901416" }
       ]
     },
 
     "education": {
-      "title": "Education",
-      "subtitle": "Academic background oriented towards information technology.",
+      "title": "Experience & Education",
+      "cvLink": "See the full CV",
       "list": [
-        { "year": "2021", "level": "Higher Education", "icon": "graduation-cap", "description": "BSc in Computer Science at Licungo University, final grade 14/20." },
-        { "year": "2016", "level": "High School", "icon": "book-open", "description": "12th grade at Hamdan Bin Rashid Pre-University School." },
-        { "year": "2014", "level": "Secondary Education", "icon": "school", "description": "10th grade at Chimundo Secondary School." },
-        { "year": "2011", "level": "Primary Education", "icon": "pencil", "description": "7th grade at Macunene Complete Primary School." }
+        { "year": "2026", "level": "Software Developer and Support Officer", "description": "Africa Technology Operations and Maintenance (ATOM), since September" },
+        { "year": "2026", "level": "Assistant Lecturer", "description": "Save University, Chongoene, since August" },
+        { "year": "2022", "level": "Android Developer", "description": "2ibi, Beira" },
+        { "year": "2021", "level": "BSc in Computer Science", "description": "Licungo University, Beira. Final grade 14/20" }
       ]
     },
 
@@ -113,9 +134,11 @@ window.PORTFOLIO_DATA = {
 
     "nav": [
       { "id": "hero",      "label": "Início",       "icon": "house" },
+      { "id": "about",     "label": "Sobre", "icon": "user-round" },
       { "id": "skills",    "label": "Competências", "icon": "layers" },
       { "id": "projects",  "label": "Projectos",     "icon": "folder-git-2" },
-      { "id": "education", "label": "Formação",     "icon": "graduation-cap" },
+      { "id": "reviews",   "label": "Testemunhos", "icon": "message-square-quote" },
+      { "id": "education", "label": "Experiência", "icon": "briefcase" },
       { "id": "contact",   "label": "Contacto",     "icon": "mail" }
     ],
 
@@ -135,6 +158,17 @@ window.PORTFOLIO_DATA = {
         "university": "Universidade Licungo",
         "year": "2021"
       }
+    },
+
+    "about": {
+      "title": "Sobre mim",
+      "photoAlt": "Fotografia de Abdul Cadre",
+      "text": [
+        "Sou programador web e mobile em Xai-Xai, Moçambique, licenciado em Informática. Também dou aulas na Universidade Save.",
+        "Faço sistemas de gestão, aplicações Android e sites, do primeiro ecrã à publicação. Alguns são produtos meus, como o SalesPoint e o LoteDoc; outros são feitos para clientes, como o Ponto Digital, para uma empresa do Brasil."
+      ],
+      "cta": "Fale-me do seu projecto",
+      "ctaUrl": "https://wa.me/258840122758?text=Ol%C3%A1%20Abdul%2C%20vi%20o%20seu%20portf%C3%B3lio%20e%20gostava%20de%20falar%20sobre%20um%20projecto."
     },
 
     "skills": {
@@ -163,28 +197,36 @@ window.PORTFOLIO_DATA = {
       "storeLink": "Ver o meu perfil de programador na Google Play",
       "storeUrl": "https://play.google.com/store/apps/dev?id=8265678583658672495&hl=pt",
       "list": [
-        { "icon": "store", "tag": "Vendas", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Ponto de venda para lojas, padarias e bottle stores: vendas, stock, compras, caixa e relatórios. Com servidor ou offline.", "tech": "Desktop, Android", "status": "Novo", "videoUrl": "https://youtu.be/u9fAp8LW2M4" },
+        { "icon": "store", "tag": "Vendas", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Ponto de venda para lojas, padarias e bottle stores: vendas, stock, compras, caixa e relatórios. Com servidor ou offline.", "tech": "Desktop, Android", "status": "Novo", "siteUrl": "salespoint/" },
+        { "icon": "map-pin", "tag": "Recursos humanos", "title": "Ponto Digital", "image": "img/projects/ponto-digital.webp", "description": "Os funcionários marcam a entrada e os intervalos no telemóvel, e o gestor acompanha o dia num painel. Feito com a Elshadai Software, no Brasil.", "tech": "Web", "status": "Projecto de cliente" },
         { "icon": "files", "tag": "Documentos", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Cria certificados, cartas e convites em lote, a partir de um modelo e de uma lista em Excel.", "tech": "Desktop, Android", "status": "Novo", "siteUrl": "lotedoc/" },
         { "icon": "tv", "tag": "Utilitários", "title": "Smart TV Remote", "image": "img/projects/smart-tv-remote.webp", "description": "Transforma o telemóvel no comando de uma TV Android: touchpad, teclado, ficheiros, ecrã da TV e letreiro.", "tech": "Android", "status": "Novo", "siteUrl": "smarttvremote/" },
         { "icon": "graduation-cap", "tag": "Educação", "title": "ABCMOZ", "image": "img/projects/abc-moz.webp", "description": "As crianças aprendem a brincar: letras, números, jogos e a cultura de Moçambique. Sem internet e sem anúncios.", "tech": "Android", "status": "Novo", "siteUrl": "abcmoz/" },
-        { "icon": "clock", "tag": "Produtividade", "title": "LaborLog Lite", "image": "img/projects/laborlog-lite.webp", "description": "Registo e consulta de horas de trabalho para Android.", "tech": "Android", "status": "Arquivado" },
-        { "icon": "message-square", "tag": "Lazer", "title": "Quotey", "image": "img/projects/quotey.webp", "description": "Transforma frases e código em imagens prontas a partilhar. Funciona sem internet.", "tech": "Android", "status": "Novo", "siteUrl": "quotey/" },
-        { "icon": "message-square", "tag": "Mensagens", "title": "ChatApp v1.1", "image": "img/projects/chatapp.webp", "description": "Chat em tempo real desenvolvido para Android com PHP e MySQL, adequado a conversas simples.", "tech": "Android", "status": "Full-stack" },
-        { "icon": "user-check", "tag": "Recursos Humanos", "title": "Employee Attendance", "image": "img/projects/employee-attendance.webp", "description": "Controlo de presenças com captura de selfie, hora e localização.", "tech": "Multiplataforma", "status": "Rastreio GPS" },
-        { "icon": "wallet", "tag": "Finanças", "title": "Financial Mobile App", "image": "img/projects/financial-app.webp", "description": "Gestão de cartões e transacções com armazenamento local em SQLite.", "tech": "Android", "status": "Offline-first" },
-        { "icon": "bot", "tag": "IA", "title": "Integração da API OpenAI", "image": "img/projects/openai-integration.webp", "description": "Integração da API GPT-3 em aplicações Android.", "tech": "Android", "status": "Integração IA" },
-        { "icon": "send", "tag": "Mensagens", "title": "Envio de SMS em Massa", "image": "img/projects/bulk-sms.webp", "description": "Envio de mensagens SMS a vários destinatários em simultâneo, desenvolvido para Android.", "tech": "Android", "status": "SMS" }
+        { "icon": "message-square", "tag": "Lazer", "title": "Quotey", "image": "img/projects/quotey.webp", "description": "Transforma frases e código em imagens prontas a partilhar. Funciona sem internet.", "tech": "Android", "status": "Novo", "siteUrl": "quotey/" }
+      ]
+    },
+
+    "reviews": {
+      "title": "O que dizem outros programadores",
+      "subtitle": "Comentários aos meus kits de interface, de membros do fórum B4X. No inglês original.",
+      "readLabel": "Ler no fórum",
+      "list": [
+        { "text": "how on earth you make such beautiful designs !! […] Really great talent you have.", "name": "AnandGupta", "date": "Fevereiro de 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977013" },
+        { "text": "What can I say other than absolutely gorgeous!", "name": "Unobtainius", "date": "Fevereiro de 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977951" },
+        { "text": "Amazing !!!! Fantastic again ! I sent payment for both.", "name": "Leandro Vaufran Stievano", "date": "Fevereiro de 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977689" },
+        { "text": "Great work done @Abdull Cadre. I just love the layouts.", "name": "ProjectGroup19", "date": "Agosto de 2023", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-947601" },
+        { "text": "Very good templates.", "name": "Rubsanpe (Rubén)", "date": "Agosto de 2022", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-901416" }
       ]
     },
 
     "education": {
-      "title": "Formação Académica",
-      "subtitle": "Percurso académico orientado para as tecnologias de informação.",
+      "title": "Experiência e Formação",
+      "cvLink": "Ver o CV completo",
       "list": [
-        { "year": "2021", "level": "Ensino Superior", "icon": "graduation-cap", "description": "Licenciatura em Informática na Faculdade de Ciência e Tecnologia da Universidade Licungo, com classificação final de 14 valores." },
-        { "year": "2016", "level": "Nível Médio", "icon": "book-open", "description": "12.ª Classe na Escola Pré-universitária Hamdan Bin Rashid." },
-        { "year": "2014", "level": "Ensino Secundário", "icon": "school", "description": "10.ª Classe na Escola Secundária de Chimundo." },
-        { "year": "2011", "level": "Ensino Primário", "icon": "pencil", "description": "7.ª Classe na Escola Primária Completa de Macunene." }
+        { "year": "2026", "level": "Programador e Técnico de Suporte de Software", "description": "Africa Technology Operations and Maintenance (ATOM), desde Setembro" },
+        { "year": "2026", "level": "Assistente Universitário", "description": "Universidade Save, Chongoene, desde Agosto" },
+        { "year": "2022", "level": "Programador Android", "description": "2ibi, Beira" },
+        { "year": "2021", "level": "Licenciatura em Informática", "description": "Universidade Licungo, Beira. Nota final: 14 valores" }
       ]
     },
 
