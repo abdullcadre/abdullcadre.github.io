@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
 
     "about": {
       "title": "About Me",
-      "photoAlt": "Photo of Abdul Cadre",
+      "photoAlt": "Illustration of Abdul Cadre",
       "text": [
         "I am a web and mobile developer in Xai-Xai, Mozambique, with a degree in Computer Science. I also lecture at Save University.",
         "I build management systems, Android apps and websites, from the first screen to the release. Some are my own products, such as SalesPoint and LoteDoc; others are made for clients, such as Ponto Digital, for a company in Brazil."
@@ -87,11 +87,11 @@ window.PORTFOLIO_DATA = {
       "subtitle": "Comments on my UI kits, by members of the B4X forum.",
       "readLabel": "Read on the forum",
       "list": [
-        { "text": "how on earth you make such beautiful designs !! […] Really great talent you have.", "name": "AnandGupta", "date": "February 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977013" },
-        { "text": "What can I say other than absolutely gorgeous!", "name": "Unobtainius", "date": "February 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977951" },
-        { "text": "Amazing !!!! Fantastic again ! I sent payment for both.", "name": "Leandro Vaufran Stievano", "date": "February 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977689" },
-        { "text": "Great work done @Abdull Cadre. I just love the layouts.", "name": "ProjectGroup19", "date": "August 2023", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-947601" },
-        { "text": "Very good templates.", "name": "Rubsanpe (Rubén)", "date": "August 2022", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-901416" }
+        { "text": "Come on man, how on earth you make such beautiful designs !! Really great talent you have.", "name": "AnandGupta", "role": "Expert", "date": "Feb 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977013" },
+        { "text": "What can I say other than absolutely gorgeous! This why UX designer is a job in its own right.", "name": "Unobtainius", "role": "Active member", "date": "Feb 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977951" },
+        { "text": "Very good templates.", "name": "Rubsanpe (Rubén)", "role": "Active member", "date": "Aug 2022", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-901416" },
+        { "text": "Amazing !!!! Fantastic again ! I sent payment for both.", "name": "Leandro Vaufran Stievano", "role": "Member", "date": "Feb 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977689" },
+        { "text": "Great work done @Abdull Cadre. I just love the layouts.", "name": "ProjectGroup19", "role": "Active member", "date": "Aug 2023", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-947601" }
       ]
     },
 
@@ -162,7 +162,7 @@ window.PORTFOLIO_DATA = {
 
     "about": {
       "title": "Sobre mim",
-      "photoAlt": "Fotografia de Abdul Cadre",
+      "photoAlt": "Ilustração de Abdul Cadre",
       "text": [
         "Sou programador web e mobile em Xai-Xai, Moçambique, licenciado em Informática. Também dou aulas na Universidade Save.",
         "Faço sistemas de gestão, aplicações Android e sites, do primeiro ecrã à publicação. Alguns são produtos meus, como o SalesPoint e o LoteDoc; outros são feitos para clientes, como o Ponto Digital, para uma empresa do Brasil."
@@ -211,11 +211,11 @@ window.PORTFOLIO_DATA = {
       "subtitle": "Comentários aos meus kits de interface, de membros do fórum B4X. No inglês original.",
       "readLabel": "Ler no fórum",
       "list": [
-        { "text": "how on earth you make such beautiful designs !! […] Really great talent you have.", "name": "AnandGupta", "date": "Fevereiro de 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977013" },
-        { "text": "What can I say other than absolutely gorgeous!", "name": "Unobtainius", "date": "Fevereiro de 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977951" },
-        { "text": "Amazing !!!! Fantastic again ! I sent payment for both.", "name": "Leandro Vaufran Stievano", "date": "Fevereiro de 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977689" },
-        { "text": "Great work done @Abdull Cadre. I just love the layouts.", "name": "ProjectGroup19", "date": "Agosto de 2023", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-947601" },
-        { "text": "Very good templates.", "name": "Rubsanpe (Rubén)", "date": "Agosto de 2022", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-901416" }
+        { "text": "Come on man, how on earth you make such beautiful designs !! Really great talent you have.", "name": "AnandGupta", "role": "Perito", "date": "Fev. 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977013" },
+        { "text": "What can I say other than absolutely gorgeous! This why UX designer is a job in its own right.", "name": "Unobtainius", "role": "Membro activo", "date": "Fev. 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977951" },
+        { "text": "Very good templates.", "name": "Rubsanpe (Rubén)", "role": "Membro activo", "date": "Ago. 2022", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-901416" },
+        { "text": "Amazing !!!! Fantastic again ! I sent payment for both.", "name": "Leandro Vaufran Stievano", "role": "Membro", "date": "Fev. 2024", "url": "https://www.b4x.com/android/forum/threads/b4a-2-ui-kit.159124/post-977689" },
+        { "text": "Great work done @Abdull Cadre. I just love the layouts.", "name": "ProjectGroup19", "role": "Membro activo", "date": "Ago. 2023", "url": "https://www.b4x.com/android/forum/threads/b4a-ui-kits.139774/post-947601" }
       ]
     },
 

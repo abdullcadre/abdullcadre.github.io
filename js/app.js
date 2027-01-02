@@ -323,10 +323,15 @@
         setText('reviews-title', t.reviews?.title);
         setText('reviews-subtitle', t.reviews?.subtitle);
         const reviewsList = document.getElementById('reviews-list');
+        // "photo" is optional: add it in data.js when the person agrees to show their picture
         if (reviewsList) reviewsList.innerHTML = (t.reviews?.list || []).map(r => `
-            <figure>
+            <figure class="review">
                 <blockquote lang="en">${escapeHtml(r.text)}</blockquote>
-                <figcaption><strong>${escapeHtml(r.name)}</strong>, <a href="${r.url}" target="_blank" rel="noopener" aria-label="${t.reviews.readLabel}: ${escapeHtml(r.name)}">${r.date}</a></figcaption>
+                <figcaption>
+                    ${r.photo ? `<img src="${r.photo}" alt="" width="44" height="44" loading="lazy" decoding="async">` : ''}
+                    <span><strong>${escapeHtml(r.name)}</strong><span>${escapeHtml(r.role)}</span></span>
+                    <a href="${r.url}" target="_blank" rel="noopener" aria-label="${t.reviews.readLabel}: ${escapeHtml(r.name)}">${r.date}</a>
+                </figcaption>
             </figure>
         `).join('');
 
@@ -559,9 +564,6 @@
     function openModal(data) {
         const overlay = modalOverlay();
         if (!overlay) return;
-
-        const iconEl = document.getElementById('modal-icon');
-        iconEl.innerHTML = icon(data.icon || 'file-text', 'w-5 h-5');
 
         document.getElementById('modal-tag').textContent = data.tag || data.level || data.tech || '';
         document.getElementById('modal-title').textContent = data.title || data.level || data.year || '';
