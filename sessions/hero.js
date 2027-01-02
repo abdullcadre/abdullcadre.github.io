@@ -1,18 +1,17 @@
 window.SESSION_hero = `<!-- HERO -->
-<section id="hero" class="snap-section blueprint-grid" style="border-bottom: 1px solid var(--border);">
+<section id="hero" class="snap-section" style="border-bottom: 1px solid var(--border);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto fit-content">
-        <div class="fade-content panel rounded-xl p-5 sm:p-10" style="background: var(--surface); border: 1px solid var(--border);">
-            <div class="section-noise" aria-hidden="true"></div>
+        <div class="panel">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 hero-inner">
                 <div class="lg:col-span-7 space-y-4 sm:space-y-5">
                     <h1 class="text-2xl sm:text-5xl font-bold tracking-tight leading-[1.1]" id="hero-name">Abdul Cadre</h1>
                     <p class="text-xs sm:text-base leading-relaxed" style="color: var(--text-muted);" id="hero-subtitle">Front-end and Back-end Developer</p>
                     <div class="hero-cta-row pt-1 flex sm:flex-nowrap items-center gap-2 sm:gap-3">
-                        <a href="#contact" data-nav-jump="contact" class="cta-btn px-4 py-2 rounded-lg text-white text-xs font-semibold shadow-lg flex items-center gap-2 star-border" style="background: var(--accent); box-shadow: 0 4px 14px var(--accent-border);">
+                        <a href="#contact" data-nav-jump="contact" class="cta-btn px-4 py-2 rounded-lg text-white text-xs font-semibold flex items-center gap-2" style="background: var(--accent);">
                             <i data-lucide="send" class="w-3.5 h-3.5"></i>
                             <span id="btn-contact">Get in touch</span>
                         </a>
-                        <button onclick="openCV()" class="cta-btn px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2" style="background: var(--bg); border: 1px solid var(--border); color: var(--text);">
+                        <button onclick="openCV()" class="cta-btn px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2" style="background: var(--surface); border: 1px solid var(--border); color: var(--text);">
                             <i data-lucide="file-user" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
                             <span id="btn-cv">View CV</span>
                         </button>

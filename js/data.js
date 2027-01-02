@@ -54,14 +54,14 @@ window.PORTFOLIO_DATA = {
 
     "projects": {
       "title": "Selected Projects",
-      "subtitle": "Mobile and full-stack applications built for real-world use, including apps published on Google Play.",
+      "subtitle": "Mobile and full-stack applications, several of them published on Google Play.",
       "b4xLink": "View all my work",
       "b4xUrl": "https://www.b4x.com/android/forum/forums/share-your-creations.33/?starter_id=115614",
       "storeLink": "View my Google Play developer profile",
       "storeUrl": "https://play.google.com/store/apps/dev?id=8265678583658672495&hl=pt",
       "list": [
-        { "icon": "store", "tag": "Sales", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Point of sale for shops, bakeries and bottle stores: sales, stock, purchases, cash and reports. With a server or offline.", "tech": "Desktop · Android", "status": "New", "videoUrl": "https://youtu.be/rXc18ghm8QA" },
-        { "icon": "files", "tag": "Documents", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Creates certificates, letters and invitations in bulk from a template and an Excel list.", "tech": "Desktop · Android", "status": "New", "siteUrl": "lotedoc/en/" },
+        { "icon": "store", "tag": "Sales", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Point of sale for shops, bakeries and bottle stores: sales, stock, purchases, cash and reports. With a server or offline.", "tech": "Desktop, Android", "status": "New", "videoUrl": "https://youtu.be/rXc18ghm8QA" },
+        { "icon": "files", "tag": "Documents", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Creates certificates, letters and invitations in bulk from a template and an Excel list.", "tech": "Desktop, Android", "status": "New", "siteUrl": "lotedoc/en/" },
         { "icon": "tv", "tag": "Utilities", "title": "Smart TV Remote", "image": "img/projects/smart-tv-remote.webp", "description": "Turns your phone into the remote of an Android TV: touchpad, keyboard, files, TV screen and marquee.", "tech": "Android", "status": "New", "siteUrl": "smarttvremote/en/" },
         { "icon": "graduation-cap", "tag": "Education", "title": "ABCMOZ", "image": "img/projects/abc-moz.webp", "description": "Children learn by playing: letters, numbers, games and the culture of Mozambique. Offline, with no ads.", "tech": "Android", "status": "New", "siteUrl": "abcmoz/en/" },
         { "icon": "clock", "tag": "Productivity", "title": "LaborLog Lite", "image": "img/projects/laborlog-lite.webp", "description": "Work-hours logging and lookup for Android.", "tech": "Android", "status": "Archived" },
@@ -103,7 +103,7 @@ window.PORTFOLIO_DATA = {
 
     "footer": {
       "rights": "All rights reserved",
-      "tag": "Front-end · Back-end · Mobile"
+      "tag": "Front-end, back-end, mobile"
     }
   },
 
@@ -157,14 +157,14 @@ window.PORTFOLIO_DATA = {
 
     "projects": {
       "title": "Projectos Seleccionados",
-      "subtitle": "Aplicações móveis e web desenvolvidas para uso real, incluindo apps publicadas na Google Play.",
+      "subtitle": "Aplicações móveis e web, várias delas publicadas na Google Play.",
       "b4xLink": "Ver todos os trabalhos",
       "b4xUrl": "https://www.b4x.com/android/forum/forums/share-your-creations.33/?starter_id=115614",
       "storeLink": "Ver o meu perfil de programador na Google Play",
       "storeUrl": "https://play.google.com/store/apps/dev?id=8265678583658672495&hl=pt",
       "list": [
-        { "icon": "store", "tag": "Vendas", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Ponto de venda para lojas, padarias e bottle stores: vendas, stock, compras, caixa e relatórios. Com servidor ou offline.", "tech": "Desktop · Android", "status": "Novo", "videoUrl": "https://youtu.be/u9fAp8LW2M4" },
-        { "icon": "files", "tag": "Documentos", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Cria certificados, cartas e convites em lote, a partir de um modelo e de uma lista em Excel.", "tech": "Desktop · Android", "status": "Novo", "siteUrl": "lotedoc/" },
+        { "icon": "store", "tag": "Vendas", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Ponto de venda para lojas, padarias e bottle stores: vendas, stock, compras, caixa e relatórios. Com servidor ou offline.", "tech": "Desktop, Android", "status": "Novo", "videoUrl": "https://youtu.be/u9fAp8LW2M4" },
+        { "icon": "files", "tag": "Documentos", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Cria certificados, cartas e convites em lote, a partir de um modelo e de uma lista em Excel.", "tech": "Desktop, Android", "status": "Novo", "siteUrl": "lotedoc/" },
         { "icon": "tv", "tag": "Utilitários", "title": "Smart TV Remote", "image": "img/projects/smart-tv-remote.webp", "description": "Transforma o telemóvel no comando de uma TV Android: touchpad, teclado, ficheiros, ecrã da TV e letreiro.", "tech": "Android", "status": "Novo", "siteUrl": "smarttvremote/" },
         { "icon": "graduation-cap", "tag": "Educação", "title": "ABCMOZ", "image": "img/projects/abc-moz.webp", "description": "As crianças aprendem a brincar: letras, números, jogos e a cultura de Moçambique. Sem internet e sem anúncios.", "tech": "Android", "status": "Novo", "siteUrl": "abcmoz/" },
         { "icon": "clock", "tag": "Produtividade", "title": "LaborLog Lite", "image": "img/projects/laborlog-lite.webp", "description": "Registo e consulta de horas de trabalho para Android.", "tech": "Android", "status": "Arquivado" },
@@ -206,7 +206,7 @@ window.PORTFOLIO_DATA = {
 
     "footer": {
       "rights": "Todos os direitos reservados",
-      "tag": "Front-end · Back-end · Mobile"
+      "tag": "Front-end, back-end, mobile"
     }
   }
 };

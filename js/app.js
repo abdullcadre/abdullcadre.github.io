@@ -316,11 +316,7 @@
         (t.skills?.list || []).forEach((s, i) => { CARD_DATA[`skill-${i}`] = { type: 'skill', ...s }; });
         const skillsTrack = document.getElementById('skills-track');
         if (skillsTrack) skillsTrack.innerHTML = (t.skills?.list || []).map((s, i) => `
-            <div class="carousel-item p-4 rounded-lg card-hover" data-modal-id="skill-${i}" style="background: var(--bg); border: 1px solid var(--border);">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">${icon(s.icon, 'w-4 h-4')}</div>
-                    <span class="text-[9px] font-mono uppercase tracking-wider" style="color: var(--text-muted);">${s.tag}</span>
-                </div>
+            <div class="carousel-item p-4 rounded-lg card-hover" data-modal-id="skill-${i}" style="background: var(--surface); border: 1px solid var(--border);">
                 <h3 class="text-sm font-semibold mb-1.5">${s.title}</h3>
                 <p class="text-xs leading-relaxed" style="color: var(--text-muted);">${s.description}</p>
                 ${s.certificate ? `<span class="cert-badge">${icon('award', 'w-3 h-3')} ${state.currentLang === 'pt' ? 'Ver certificado' : 'View certificate'}</span>` : ''}
@@ -344,14 +340,13 @@
         const openPage = state.currentLang === 'pt' ? 'Abrir página' : 'Open Page';
         const watchVideo = state.currentLang === 'pt' ? 'Ver vídeo' : 'Watch video';
         if (projectsTrack) projectsTrack.innerHTML = projList.map((p, i) => `
-            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-${i}" style="background: var(--bg); border: 1px solid var(--border);">
+            <article class="cov-item rounded-lg p-4 flex flex-col justify-between" data-modal-id="project-${i}" style="background: var(--surface); border: 1px solid var(--border);">
                 <div>
                     ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.title)} preview" loading="lazy" decoding="async" width="960" height="540" class="project-thumb" style="border: 1px solid var(--border);">` : ''}
-                    <div class="cov-row">
-                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-text);">${icon(p.icon, 'w-4 h-4')}</div>
+                    ${p.siteUrl || p.videoUrl ? `<div class="cov-row">
                         ${p.siteUrl ? `<a class="card-link" href="${p.siteUrl}" target="_blank" rel="noopener" draggable="false" aria-label="${openPage}: ${escapeHtml(p.title)}">${openPage}${icon('external-link', 'w-3.5 h-3.5')}</a>` : ''}
                         ${p.videoUrl ? `<a class="card-link" href="${p.videoUrl}" target="_blank" rel="noopener" draggable="false" aria-label="${watchVideo}: ${escapeHtml(p.title)}">${watchVideo}${icon('play', 'w-3.5 h-3.5')}</a>` : ''}
-                    </div>
+                    </div>` : ''}
                     <h3 class="text-sm font-semibold mb-1.5">${p.title}</h3>
                     <p class="cov-desc text-xs leading-relaxed mb-2" style="color: var(--text-muted);">${p.description}</p>
                 </div>
@@ -365,18 +360,10 @@
         // EDUCATION
         setText('education-title', t.education?.title);
         setText('education-subtitle', t.education?.subtitle);
-        (t.education?.list || []).forEach((e, i) => { CARD_DATA[`edu-${i}`] = { type: 'education', ...e }; });
-        const educationTrack = document.getElementById('education-track');
-        if (educationTrack) educationTrack.innerHTML = (t.education?.list || []).map((e, i) => `
-            <div class="carousel-item" data-modal-id="edu-${i}">
-                <div class="edu-card">
-                    <div class="edu-year">${e.year}</div>
-                    <div class="edu-level">${icon(e.icon, 'w-3.5 h-3.5')} ${e.level}</div>
-                    <div class="edu-desc">${e.description}</div>
-                </div>
-            </div>
+        const educationList = document.getElementById('education-list');
+        if (educationList) educationList.innerHTML = (t.education?.list || []).map(e => `
+            <li><span class="edu-year">${e.year}</span><div><h3>${e.level}</h3><p>${e.description}</p></div></li>
         `).join('');
-        initCarousel('education-track', 'education-dots', 'education-prev', 'education-next');
 
         setText('contact-title', t.contact?.title);
 
@@ -403,12 +390,9 @@
             a.addEventListener('click', navJumpHandler);
         });
 
-        ['hero-name', 'skills-title', 'projects-title', 'education-title', 'contact-title'].forEach(id => splitWords(document.getElementById(id)));
         renderMarquee();
-        initRevealOnScroll();
 
         updateActiveNav();
-        initFadeContent();
     }
 
     function navJumpHandler(e) { e.preventDefault(); jumpToSection(this.getAttribute('data-nav-jump')); }
@@ -485,40 +469,11 @@
     }, { passive: true });
 
     // ============================================================
-    // TEXT REVEAL & SCROLL REVEAL
+    // HELPERS
     // ============================================================
     function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-    // Wraps each word in a mask so it slides up when it enters the view
-    function splitWords(el) {
-        if (!el) return;
-        const words = (el.textContent || '').trim().split(/\s+/).filter(Boolean);
-        el.setAttribute('data-split', '');
-        el.innerHTML = words.map((w, i) =>
-            `<span class="split-word"><span style="--i:${i}">${escapeHtml(w)}</span></span>`
-        ).join(' ');
-    }
-    let revealObserver = null;
-    function initRevealOnScroll() {
-        if (revealObserver) revealObserver.disconnect();
-        const targets = Array.from(document.querySelectorAll('#scroller [data-split], #scroller .carousel-item, #scroller .contact-row, #scroller .social-pill'));
-        targets.forEach(el => {
-            if (el.hasAttribute('data-split')) return;
-            el.classList.add('reveal');
-            const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
-            el.style.setProperty('--d', `${(siblings.indexOf(el) % 4) * 90}ms`);
-        });
-        revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                revealObserver.unobserve(entry.target);
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-        targets.forEach(el => revealObserver.observe(el));
-    }
-
     // ============================================================
     // TECH MARQUEE (logos from js/tech-logos.js)
     // ============================================================
@@ -540,38 +495,6 @@
         ).join('');
         // Two identical sets so the loop is seamless at -50%
         el.innerHTML = `<div class="marquee-inner"><div class="marquee-set">${set}</div><div class="marquee-set" aria-hidden="true">${set}</div></div>`;
-    }
-
-    // ============================================================
-    // FADE CONTENT
-    // ============================================================
-    function initFadeContent() {
-        const targets = document.querySelectorAll('.fade-content');
-        const isMobile = window.matchMedia('(max-width: 768px)').matches;
-        const options = isMobile
-            ? { threshold: 0.01, rootMargin: '0px 0px -8% 0px' }
-            : { threshold: 0.05, rootMargin: '0px 0px -10% 0px' };
-
-        const obs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                const el = entry.target;
-                if (entry.isIntersecting) el.classList.add('is-visible');
-                else {
-                    const rect = entry.boundingClientRect;
-                    if (rect.bottom < 0 || rect.top > window.innerHeight) el.classList.remove('is-visible');
-                }
-            });
-        }, options);
-
-        targets.forEach(t => obs.observe(t));
-        requestAnimationFrame(() => {
-            targets.forEach(t => {
-                const rect = t.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    setTimeout(() => t.classList.add('is-visible'), 80);
-                }
-            });
-        });
     }
 
     // ============================================================
@@ -651,7 +574,7 @@
             const caption = box.querySelector('span');
             const show = (n) => {
                 link.href = img.src = pages[n];
-                caption.textContent = cert.captions?.[n] || `${cert.title} · ${cert.issuer} · ${cert.date}`;
+                caption.textContent = cert.captions?.[n] || `${cert.title}, ${cert.issuer}, ${cert.date}`;
                 img.alt = cert.captions?.[n] || `${cert.title} (${pageWord} ${n + 1})`;
                 pager.querySelectorAll('button').forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === n)));
             };
@@ -813,11 +736,5 @@
         const target = /^#[\w-]+$/.test(location.hash) && document.querySelector(`.snap-section${location.hash}`);
         if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
 
-        const hint = document.getElementById('scroll-hint');
-        if (hint && scroller) {
-            scroller.addEventListener('scroll', () => {
-                hint.classList.toggle('hidden', scroller.scrollTop > 50);
-            }, { passive: true });
-        }
     });
     

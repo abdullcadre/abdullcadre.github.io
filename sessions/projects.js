@@ -1,8 +1,7 @@
 window.SESSION_projects = `<!-- PROJECTS -->
 <section id="projects" class="snap-section" style="border-bottom: 1px solid var(--border);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto fit-content">
-        <div class="fade-content panel rounded-xl p-5 sm:p-10" style="background: var(--surface); border: 1px solid var(--border);">
-            <div class="section-noise" aria-hidden="true"></div>
+        <div class="panel">
             <div class="relative z-10">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-3">
                     <div>
