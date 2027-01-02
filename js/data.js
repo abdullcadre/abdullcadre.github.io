@@ -40,8 +40,9 @@ window.PORTFOLIO_DATA = {
       "title": "About Me",
       "photoAlt": "Illustration of Abdul Cadre",
       "text": [
-        "I am a web and mobile developer in Xai-Xai, Mozambique, with a degree in Computer Science. I also lecture at Save University.",
-        "I build management systems, Android apps and websites, from the first screen to the release. Some are my own products, such as SalesPoint and LoteDoc; others are made for clients, such as Ponto Digital, for a company in Brazil."
+        "I am a front-end and back-end developer and UI/UX designer, passionate about technology, about teaching and about turning challenges into practical solutions.",
+        "I believe programming goes far beyond writing code: it means solving problems, working with people and creating value through technology.",
+        "My focus is web development, with good UI/UX practices and clean code. I work well in a team, enjoy sharing what I know, and try to learn and improve every day."
       ],
       "cta": "Tell me about your project",
       "ctaUrl": "https://wa.me/258840122758?text=Hello%20Abdul%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20project."
@@ -164,8 +165,9 @@ window.PORTFOLIO_DATA = {
       "title": "Sobre mim",
       "photoAlt": "Ilustração de Abdul Cadre",
       "text": [
-        "Sou programador web e mobile em Xai-Xai, Moçambique, licenciado em Informática. Também dou aulas na Universidade Save.",
-        "Faço sistemas de gestão, aplicações Android e sites, do primeiro ecrã à publicação. Alguns são produtos meus, como o SalesPoint e o LoteDoc; outros são feitos para clientes, como o Ponto Digital, para uma empresa do Brasil."
+        "Sou programador front-end e back-end e designer UI/UX, apaixonado por tecnologia, por ensinar e por transformar desafios em soluções práticas.",
+        "Acredito que programar vai muito além de escrever código: é resolver problemas, colaborar com pessoas e criar valor através da tecnologia.",
+        "O meu foco é o desenvolvimento web, com boas práticas de UI/UX e código limpo. Trabalho bem em equipa, gosto de partilhar o que sei e procuro aprender e melhorar todos os dias."
       ],
       "cta": "Fale-me do seu projecto",
       "ctaUrl": "https://wa.me/258840122758?text=Ol%C3%A1%20Abdul%2C%20vi%20o%20seu%20portf%C3%B3lio%20e%20gostava%20de%20falar%20sobre%20um%20projecto."
