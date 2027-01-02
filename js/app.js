@@ -316,8 +316,6 @@
         if (aboutPhoto) aboutPhoto.alt = t.about?.photoAlt || '';
         const aboutText = document.getElementById('about-text');
         if (aboutText) aboutText.innerHTML = (t.about?.text || []).map(p => `<p>${p}</p>`).join('');
-        const aboutCta = document.getElementById('about-cta');
-        if (aboutCta) { aboutCta.textContent = t.about?.cta || ''; aboutCta.href = t.about?.ctaUrl || '#contact'; }
 
         // REVIEWS: each one links to the original post
         setText('reviews-title', t.reviews?.title);

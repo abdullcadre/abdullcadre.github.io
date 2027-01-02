@@ -7,7 +7,6 @@ window.SESSION_about = `<!-- ABOUT -->
                 <div>
                     <h2 class="text-xl sm:text-3xl font-bold tracking-tight mb-2" id="about-title">About Me</h2>
                     <div class="about-text" id="about-text"></div>
-                    <a class="card-link" id="about-cta" target="_blank" rel="noopener" href="https://wa.me/258840122758"></a>
                 </div>
             </div>
         </div>

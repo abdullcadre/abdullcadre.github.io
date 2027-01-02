@@ -43,9 +43,7 @@ window.PORTFOLIO_DATA = {
         "I am a front-end and back-end developer and UI/UX designer, passionate about technology, about teaching and about turning challenges into practical solutions.",
         "I believe programming goes far beyond writing code: it means solving problems, working with people and creating value through technology.",
         "My focus is web development, with good UI/UX practices and clean code. I work well in a team, enjoy sharing what I know, and try to learn and improve every day."
-      ],
-      "cta": "Tell me about your project",
-      "ctaUrl": "https://wa.me/258840122758?text=Hello%20Abdul%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20project."
+      ]
     },
 
     "skills": {
@@ -75,7 +73,7 @@ window.PORTFOLIO_DATA = {
       "storeUrl": "https://play.google.com/store/apps/dev?id=8265678583658672495&hl=pt",
       "list": [
         { "icon": "store", "tag": "Sales", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Point of sale for shops, bakeries and bottle stores: sales, stock, purchases, cash and reports. With a server or offline.", "tech": "Desktop, Android", "status": "New", "siteUrl": "salespoint/en/" },
-        { "icon": "map-pin", "tag": "HR", "title": "Ponto Digital", "image": "img/projects/ponto-digital.webp", "description": "Employees clock in and log their breaks on the phone, and the manager follows the day on a dashboard. Built with Elshadai Software, in Brazil.", "tech": "Web", "status": "Client project" },
+        { "icon": "map-pin", "tag": "HR", "title": "Ponto Digital", "image": "img/projects/ponto-digital.webp", "description": "Employees clock in and log their breaks on the phone, and the manager follows the day on a dashboard. Built with Elshadai Software, in Brazil.", "tech": "Web", "status": "Brazil" },
         { "icon": "files", "tag": "Documents", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Creates certificates, letters and invitations in bulk from a template and an Excel list.", "tech": "Desktop, Android", "status": "New", "siteUrl": "lotedoc/en/" },
         { "icon": "tv", "tag": "Utilities", "title": "Smart TV Remote", "image": "img/projects/smart-tv-remote.webp", "description": "Turns your phone into the remote of an Android TV: touchpad, keyboard, files, TV screen and marquee.", "tech": "Android", "status": "New", "siteUrl": "smarttvremote/en/" },
         { "icon": "graduation-cap", "tag": "Education", "title": "ABCMOZ", "image": "img/projects/abc-moz.webp", "description": "Children learn by playing: letters, numbers, games and the culture of Mozambique. Offline, with no ads.", "tech": "Android", "status": "New", "siteUrl": "abcmoz/en/" },
@@ -168,9 +166,7 @@ window.PORTFOLIO_DATA = {
         "Sou programador front-end e back-end e designer UI/UX, apaixonado por tecnologia, por ensinar e por transformar desafios em soluções práticas.",
         "Acredito que programar vai muito além de escrever código: é resolver problemas, colaborar com pessoas e criar valor através da tecnologia.",
         "O meu foco é o desenvolvimento web, com boas práticas de UI/UX e código limpo. Trabalho bem em equipa, gosto de partilhar o que sei e procuro aprender e melhorar todos os dias."
-      ],
-      "cta": "Fale-me do seu projecto",
-      "ctaUrl": "https://wa.me/258840122758?text=Ol%C3%A1%20Abdul%2C%20vi%20o%20seu%20portf%C3%B3lio%20e%20gostava%20de%20falar%20sobre%20um%20projecto."
+      ]
     },
 
     "skills": {
@@ -200,7 +196,7 @@ window.PORTFOLIO_DATA = {
       "storeUrl": "https://play.google.com/store/apps/dev?id=8265678583658672495&hl=pt",
       "list": [
         { "icon": "store", "tag": "Vendas", "title": "SalesPoint", "image": "img/projects/salespoint.webp", "description": "Ponto de venda para lojas, padarias e bottle stores: vendas, stock, compras, caixa e relatórios. Com servidor ou offline.", "tech": "Desktop, Android", "status": "Novo", "siteUrl": "salespoint/" },
-        { "icon": "map-pin", "tag": "Recursos humanos", "title": "Ponto Digital", "image": "img/projects/ponto-digital.webp", "description": "Os funcionários marcam a entrada e os intervalos no telemóvel, e o gestor acompanha o dia num painel. Feito com a Elshadai Software, no Brasil.", "tech": "Web", "status": "Projecto de cliente" },
+        { "icon": "map-pin", "tag": "Recursos humanos", "title": "Ponto Digital", "image": "img/projects/ponto-digital.webp", "description": "Os funcionários marcam a entrada e os intervalos no telemóvel, e o gestor acompanha o dia num painel. Feito com a Elshadai Software, no Brasil.", "tech": "Web", "status": "Brasil" },
         { "icon": "files", "tag": "Documentos", "title": "LoteDoc", "image": "img/projects/lotedoc.webp", "description": "Cria certificados, cartas e convites em lote, a partir de um modelo e de uma lista em Excel.", "tech": "Desktop, Android", "status": "Novo", "siteUrl": "lotedoc/" },
         { "icon": "tv", "tag": "Utilitários", "title": "Smart TV Remote", "image": "img/projects/smart-tv-remote.webp", "description": "Transforma o telemóvel no comando de uma TV Android: touchpad, teclado, ficheiros, ecrã da TV e letreiro.", "tech": "Android", "status": "Novo", "siteUrl": "smarttvremote/" },
         { "icon": "graduation-cap", "tag": "Educação", "title": "ABCMOZ", "image": "img/projects/abc-moz.webp", "description": "As crianças aprendem a brincar: letras, números, jogos e a cultura de Moçambique. Sem internet e sem anúncios.", "tech": "Android", "status": "Novo", "siteUrl": "abcmoz/" },
