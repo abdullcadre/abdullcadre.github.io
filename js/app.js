@@ -385,7 +385,7 @@
         setText('education-cv', t.education?.cvLink);
         const educationList = document.getElementById('education-list');
         if (educationList) educationList.innerHTML = (t.education?.list || []).map(e => `
-            <li><span class="edu-year">${e.year}</span><div><h3>${e.level}</h3><p>${e.description}</p></div></li>
+            <li><span class="edu-year">${e.year}</span><div><h3>${e.level}</h3><p>${e.description}${e.url ? `. <a href="${e.url}" target="_blank" rel="noopener">${e.linkLabel}</a>` : ''}</p></div></li>
         `).join('');
 
         setText('contact-title', t.contact?.title);

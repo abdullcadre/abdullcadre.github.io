@@ -63,7 +63,7 @@
     add(sideB, 'skills', '<div class="kv in"></div>', on(d.skills).map(s => kvi(esc(tx(s.name, l)), tx(s.items, l))));
     add(sideB, 'software', '<ul class="chips in"></ul>', on(d.software).map(s => `<li>${esc(tx(s.name, l))}</li>`));
     add(sideB, 'certificates', '<div class="kv in"></div>', on(d.certificates).map(c => kvi(link(url(c.url, b), tx(c.name, l)), certMeta(c))));
-    add(sideB, 'awards', '<div class="kv in"></div>', on(d.awards).map(a => kvi(esc(tx(a.name, l)), tx(a.place, l))));
+    add(sideB, 'awards', '<div class="kv in"></div>', on(d.awards).map(a => kvi(link(url(a.url, b), tx(a.name, l)), tx(a.place, l))));
     if (on(d.languages).length) add(sideB, 'languages', '<div class="in"></div>', [`<p>${esc(langs(d, l))}</p>`]);
     add(v.refs ? refsMain : sideB, 'references', '<div class="rf in"></div>', on(d.references).map(r => `<div><h3>${esc(r.name)}</h3><p class="o">${esc(tx(r.role, l))}</p><p class="o">${[r.email && link('mailto:' + r.email, r.email), r.phone && link(tel(r.phone), r.phone)].filter(Boolean).join('<br>')}</p></div>`));
     const li = (a, s, dt, now, pts, note) => `<li${now ? ' class="now"' : ''}><h3>${esc(a)}</h3><p class="o">${esc(s)}</p>${dt ? `<p class="d">${esc(dt)}</p>` : ''}${pts.length ? `<ul class="bl">${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${note ? `<p>${esc(note)}</p>` : ''}</li>`;

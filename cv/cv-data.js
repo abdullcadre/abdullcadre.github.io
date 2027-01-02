@@ -1,5 +1,5 @@
 window.CV_DATA = {
-  "updated": "2026-12-29T17:00:00.000Z",
+  "updated": "2027-01-02T15:45:00.000Z",
   "profile": {
     "name": "Abdul Cadre Hassamo",
     "role": {
@@ -195,6 +195,17 @@ window.CV_DATA = {
     }
   ],
   "awards": [
+    {
+      "name": {
+        "pt": "2.º lugar, Competição de Layout B4A 2021",
+        "en": "2nd place, B4A Layout Competition 2021"
+      },
+      "place": {
+        "pt": "Grupo Basic4Brasil, 2021",
+        "en": "Basic4Brasil group, 2021"
+      },
+      "url": "https://www.b4x.com/android/forum/threads/competi%C3%A7%C3%A3o-de-layout-b4a-2021.130280/post-822446"
+    },
     {
       "name": {
         "pt": "1.º lugar, Jornadas Científicas",

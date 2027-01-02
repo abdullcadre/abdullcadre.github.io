@@ -40,9 +40,9 @@ window.PORTFOLIO_DATA = {
       "title": "About Me",
       "photoAlt": "Illustration of Abdul Cadre",
       "text": [
-        "I am a front-end and back-end developer and UI/UX designer, passionate about technology, about teaching and about turning challenges into practical solutions.",
-        "I believe programming goes far beyond writing code: it means solving problems, working with people and creating value through technology.",
-        "My focus is web development, with good UI/UX practices and clean code. I work well in a team, enjoy sharing what I know, and try to learn and improve every day."
+        "I am a mobile developer and UI/UX designer. I build apps from scratch, from front-end to back-end, with clear interfaces and clean code.",
+        "For me, programming is about working in a team, listening to people and turning challenges into practical solutions.",
+        "I am also passionate about teaching. Sharing what I know is the best way to keep learning."
       ]
     },
 
@@ -95,12 +95,13 @@ window.PORTFOLIO_DATA = {
     },
 
     "education": {
-      "title": "Experience & Education",
+      "title": "Experience, Education & Awards",
       "cvLink": "See the full CV",
       "list": [
-        { "year": "2026", "level": "Software Developer and Support Officer", "description": "Africa Technology Operations and Maintenance (ATOM), since September" },
-        { "year": "2026", "level": "Assistant Lecturer", "description": "Save University, Chongoene, since August" },
+        { "year": "2026", "level": "Software Developer and Support Officer", "description": "Africa Technology Operations and Maintenance (ATOM)" },
+        { "year": "2026", "level": "Assistant Lecturer", "description": "Save University, Chongoene" },
         { "year": "2022", "level": "Android Developer", "description": "2ibi, Beira" },
+        { "year": "2021", "level": "2nd Place, B4A Layout Competition", "description": "Basic4Brasil group", "url": "https://www.b4x.com/android/forum/threads/competi%C3%A7%C3%A3o-de-layout-b4a-2021.130280/post-822446", "linkLabel": "See the results" },
         { "year": "2021", "level": "BSc in Computer Science", "description": "Licungo University, Beira. Final grade 14/20" }
       ]
     },
@@ -163,9 +164,9 @@ window.PORTFOLIO_DATA = {
       "title": "Sobre mim",
       "photoAlt": "Ilustração de Abdul Cadre",
       "text": [
-        "Sou programador front-end e back-end e designer UI/UX, apaixonado por tecnologia, por ensinar e por transformar desafios em soluções práticas.",
-        "Acredito que programar vai muito além de escrever código: é resolver problemas, colaborar com pessoas e criar valor através da tecnologia.",
-        "O meu foco é o desenvolvimento web, com boas práticas de UI/UX e código limpo. Trabalho bem em equipa, gosto de partilhar o que sei e procuro aprender e melhorar todos os dias."
+        "Sou programador mobile e designer de UI/UX. Crio aplicações de raiz, do front-end ao back-end, com interfaces claras e código limpo.",
+        "Para mim, programar é trabalhar em equipa, ouvir as pessoas e transformar desafios em soluções práticas.",
+        "Também sou apaixonado por ensinar. Partilhar o que sei é a melhor forma de continuar a aprender."
       ]
     },
 
@@ -218,12 +219,13 @@ window.PORTFOLIO_DATA = {
     },
 
     "education": {
-      "title": "Experiência e Formação",
+      "title": "Experiência, Formação e Prémios",
       "cvLink": "Ver o CV completo",
       "list": [
-        { "year": "2026", "level": "Programador e Técnico de Suporte de Software", "description": "Africa Technology Operations and Maintenance (ATOM), desde Setembro" },
-        { "year": "2026", "level": "Assistente Universitário", "description": "Universidade Save, Chongoene, desde Agosto" },
+        { "year": "2026", "level": "Programador e Técnico de Suporte", "description": "Africa Technology Operations and Maintenance (ATOM)" },
+        { "year": "2026", "level": "Assistente Universitário", "description": "Universidade Save, Chongoene" },
         { "year": "2022", "level": "Programador Android", "description": "2ibi, Beira" },
+        { "year": "2021", "level": "2.º lugar, Competição de Layout B4A", "description": "Grupo Basic4Brasil", "url": "https://www.b4x.com/android/forum/threads/competi%C3%A7%C3%A3o-de-layout-b4a-2021.130280/post-822446", "linkLabel": "Ver os resultados" },
         { "year": "2021", "level": "Licenciatura em Informática", "description": "Universidade Licungo, Beira. Nota final: 14 valores" }
       ]
     },
